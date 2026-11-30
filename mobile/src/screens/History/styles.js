@@ -56,7 +56,7 @@ export const styles = StyleSheet.create({
   title: {
     ...textStyles.pageTitle,
     marginTop: 5,
-    color: colors.textMuted
+    color: '#332522'
   },
   description: {
     ...textStyles.body,
@@ -121,7 +121,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 17,
   },
   filterChip: {
-    minHeight: 34,
+    minHeight: 40,
     justifyContent: 'center',
     paddingHorizontal: 14,
     backgroundColor: colors.surface,
@@ -142,8 +142,8 @@ export const styles = StyleSheet.create({
     fontFamily: typography.fontFamily.semibold,
   },
   chargeCard: {
-    marginBottom: 12,
-    padding: 15,
+    marginBottom: 14,
+    padding: 18,
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: '#F0ECE7',
@@ -243,7 +243,7 @@ export const styles = StyleSheet.create({
     color: colors.textGray
   },
   detailValue: {
-    ...textStyles.caption,
+    ...textStyles.body,
     maxWidth: '68%',
     color: colors.textMuted,
     textAlign: 'right'

@@ -1,3 +1,4 @@
+import textStyles from '../../theme/textStyles';
 import ScreenHeader from '../ScreenHeader';
 import useResponsive from '../../hooks/useResponsive';
 import { useCallback, useState } from "react";
@@ -123,7 +124,7 @@ export function Choose({ label, items, value, onChange }) {
             <Text
               style={{
                 color: value === item.id ? "#722F37" : "#333",
-                fontWeight: value === item.id ? "700" : "400",
+                ...(value === item.id ? textStyles.button : textStyles.body),
               }}
             >
               {value === item.id ? "● " : "○ "}
@@ -179,9 +180,11 @@ export const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#E8DED2",
   },
-  label: { color: "#722F37", fontWeight: "600", fontSize: 14 },
+  label: { ...textStyles.label, color: "#722F37" },
   field: { gap: 6, marginBottom: 10 },
   input: {
+    ...textStyles.body,
+    minHeight: 48,
     borderWidth: 1,
     borderColor: "#D9C2A6",
     padding: 13,
@@ -190,14 +193,16 @@ export const s = StyleSheet.create({
     backgroundColor: "#fff",
   },
   button: {
+    minHeight: 48,
+    justifyContent: "center",
     backgroundColor: "#722F37",
     padding: 14,
     borderRadius: 12,
     alignItems: "center",
     marginVertical: 4,
   },
-  buttonText: { color: "#fff", fontWeight: "600" },
-  message: { color: "#694B42", lineHeight: 22 },
+  buttonText: { ...textStyles.button, color: "#fff" },
+  message: { ...textStyles.body, color: "#694B42" },
   errorState: {
     padding: 16,
     gap: 8,
@@ -206,9 +211,11 @@ export const s = StyleSheet.create({
     borderColor: "#F3D0D0",
     borderRadius: 14,
   },
-  errorTitle: { color: "#722F37", fontWeight: "700", fontSize: 13 },
-  errorMessage: { color: "#694B42", lineHeight: 20, fontSize: 12 },
+  errorTitle: { ...textStyles.button, color: "#722F37" },
+  errorMessage: { ...textStyles.caption, color: "#694B42" },
   option: {
+    minHeight: 48,
+    justifyContent: "center",
     paddingVertical: 12,
     borderBottomWidth: 1,
     borderBottomColor: "#eee",

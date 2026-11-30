@@ -1,3 +1,4 @@
+import { SvgXml } from 'react-native-svg';
 import ScreenHeader from '../../components/ScreenHeader';
 import useResponsive from '../../hooks/useResponsive';
 import { useState } from 'react';
@@ -11,6 +12,15 @@ import { Card, Message, ResourceState, date, useResource } from '../../component
 import ProfilePhoto from '../../components/ProfilePhoto';
 import { colors } from '../../theme/colors';
 import { styles } from './styles';
+
+function PetInfo({ label, value }) {
+  return (
+    <View style={styles.infoItem}>
+      <Text style={styles.infoLabel}>{label}</Text>
+      <Text style={styles.infoValue}>{value || 'N\u00e3o informado'}</Text>
+    </View>
+  );
+}
 
 export default function PetsScreen({ navigation }) {
   const desktopLayout = useResponsive().isDesktop;
@@ -72,19 +82,44 @@ const removePet = async () => {
         <ResourceState resource={resource} />
         <View style={desktopLayout ? { flexDirection: 'row', flexWrap: 'wrap', gap: 20 } : undefined}>
         {resource.data?.map((pet) => (
-          <View key={pet.id} style={desktopLayout ? { width: '48%', flexGrow: 1, maxWidth: '49%' } : undefined}>
+          <View key={pet.id} style={desktopLayout ? { width: '48%', flexGrow: 1, maxWidth: '49%' } : { width: '100%' }}>
           <Card>
-            <ProfilePhoto
-              path={`/account/pets/${pet.id}/photo`}
-              label={`Foto de ${pet.name}`}
-              size={58}
-              fallback={<View style={styles.pawBadge}><Text style={styles.paw}>{pet.name?.[0]}</Text></View>}
-            />
-            <Text style={styles.emptyTitle}>{pet.name}</Text>
-            <Text>{[pet.species, pet.breed, pet.sex].filter(Boolean).join(' · ')}</Text>
-            {pet.weight != null && <Text>{pet.weight} kg</Text>}
-            <Text>Nascimento: {date(pet.birthDate)}</Text>
-            {pet.notes && <Text>{pet.notes}</Text>}
+            <View style={styles.petIdentity}>
+              <ProfilePhoto
+                path={`/account/pets/${pet.id}/photo`}
+                label={`Foto de ${pet.name}`}
+                size={96}
+                compact
+                fallback={
+                  <View style={styles.petAvatar}>
+                    <SvgXml width={40} height={40} xml={'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#B58B63" stroke-width="1.5"><ellipse cx="5" cy="9" rx="2" ry="3"/><ellipse cx="10" cy="5" rx="2" ry="3"/><ellipse cx="16" cy="5" rx="2" ry="3"/><ellipse cx="21" cy="10" rx="2" ry="3"/><path d="M5 18c0-3 4-7 7-7s7 4 7 7c0 5-5 2-7 2s-7 3-7-2Z"/></svg>'} />
+                  </View>
+                }
+              />
+              <View style={styles.petIdentityText}>
+                <Text style={styles.petName}>{pet.name}</Text>
+                <Text style={styles.petBreed}>{pet.breed || 'Ra\u00e7a n\u00e3o informada'}</Text>
+                <View style={styles.speciesBadge}>
+                  <Text style={styles.speciesText}>{pet.species || 'Pet'}</Text>
+                </View>
+              </View>
+            </View>
+
+            <View style={styles.petDivider} />
+
+            <View style={styles.infoGrid}>
+              <PetInfo label="Nascimento" value={pet.birthDate ? date(pet.birthDate) : null} />
+              <PetInfo label="Peso" value={pet.weight != null ? pet.weight + ' kg' : null} />
+              <PetInfo label="Sexo" value={pet.sex} />
+              <PetInfo label="Espécie" value={pet.species} />
+            </View>
+
+            {!!pet.notes && (
+              <View style={styles.notesBox}>
+                <Text style={styles.infoLabel}>Observações</Text>
+                <Text style={styles.infoValue}>{pet.notes}</Text>
+              </View>
+            )}
             {!admin && (
   <Pressable
     accessibilityRole="button"

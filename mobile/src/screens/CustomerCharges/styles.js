@@ -41,7 +41,7 @@ export const styles = StyleSheet.create({
     color: '#332522'
   },
   subtitle: {
-    ...textStyles.cardTitle,
+    ...textStyles.body,
     marginTop: 4,
     color: '#776C67'
   },
@@ -69,14 +69,14 @@ export const styles = StyleSheet.create({
     color: '#332522'
   },
   filters: { columnGap: 8, paddingVertical: 15 },
-  filterChip: { minHeight: 32, justifyContent: 'center', paddingHorizontal: 13, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E8DED2', borderRadius: 18 },
+  filterChip: { minHeight: 40, justifyContent: 'center', paddingHorizontal: 13, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E8DED2', borderRadius: 18 },
   filterChipSelected: { backgroundColor: '#722F37', borderColor: '#722F37' },
   filterText: {
     ...textStyles.label,
     color: '#594E4A'
   },
   filterTextSelected: { color: '#FFFFFF', fontFamily: typography.fontFamily.semibold },
-  chargeCard: { marginBottom: 12, padding: 15, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#F0ECE7', borderRadius: 16, shadowColor: '#32251E', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.04, shadowRadius: 5, elevation: 1 },
+  chargeCard: { marginBottom: 14, padding: 18, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#F0ECE7', borderRadius: 16, shadowColor: '#32251E', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.04, shadowRadius: 5, elevation: 1 },
   cardHeader: { flexDirection: 'row', alignItems: 'center' },
   customerBadge: { width: 42, height: 42, alignItems: 'center', justifyContent: 'center', backgroundColor: '#F7EDE3', borderRadius: 21 },
   customerInitial: { color: '#722F37', fontFamily: typography.fontFamily.bold, fontSize: 16 },
@@ -113,7 +113,7 @@ export const styles = StyleSheet.create({
     color: '#817873'
   },
   infoValue: {
-    ...textStyles.caption,
+    ...textStyles.body,
     maxWidth: '70%',
     color: '#443936',
     textAlign: 'right'

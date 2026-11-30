@@ -1,3 +1,4 @@
+import textStyles from '../../theme/textStyles';
 import { useCallback, useRef, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import * as ImagePicker from 'expo-image-picker';
@@ -8,7 +9,7 @@ import { colors } from '../../theme/colors';
 
 const MAX_BASE64_LENGTH = 4 * Math.ceil((4 * 1024 * 1024) / 3);
 
-export default function ProfilePhoto({ path, label, fallback, size, readOnly = false, allowRemove = false }) {
+export default function ProfilePhoto({ path, label, fallback, size, readOnly = false, allowRemove = false, compact = false }) {
   const [photo, setPhoto] = useState(null);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
@@ -98,14 +99,14 @@ export default function ProfilePhoto({ path, label, fallback, size, readOnly = f
             accessibilityLabel={`${photo ? 'Alterar' : 'Adicionar'} ${label.toLowerCase()}`}
             disabled={saving}
             onPress={choosePhoto}
-            style={styles.primaryButton}
+            style={compact ? styles.compactButton : styles.primaryButton}
           >
-            <Text style={styles.buttonText}>
+            <Text style={compact ? styles.compactText : styles.buttonText}>
               {saving ? 'Salvando foto…' : photo ? 'Alterar foto' : 'Adicionar foto'}
             </Text>
           </Pressable>
-          <View style={styles.hintCard}>
-            <Text style={styles.hintTitle}>Requisitos da imagem</Text>
+          <View style={compact ? styles.compactHint : styles.hintCard}>
+            {!compact && <Text style={styles.hintTitle}>Requisitos da imagem</Text>}
             <Text style={styles.photoHint}>JPG ou PNG | Até 4 MB</Text>
           </View>
           {allowRemove && photo && (
@@ -131,7 +132,21 @@ export default function ProfilePhoto({ path, label, fallback, size, readOnly = f
 }
 
 const styles = StyleSheet.create({
-  container: { alignItems: 'center' },
+  compactButton: {
+    minHeight: 44,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 4,
+  },
+  compactText: {
+    ...textStyles.label,
+    color: '#722F37',
+  },
+  compactHint: {
+    alignItems: 'center',
+    maxWidth: 150,
+  },
+  container: { alignItems: 'center', flexShrink: 1 },
   button: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 12 },
   primaryButton: {
     backgroundColor: '#722F37',
@@ -153,17 +168,16 @@ const styles = StyleSheet.create({
   },
   hintTitle: {
     color: '#722F37',
-    fontWeight: '700',
-    fontSize: 12,
+    ...textStyles.label,
     marginBottom: 4,
   },
-  buttonText: { color: '#FFFFFF', fontWeight: '700', fontSize: 14 },
+  buttonText: { ...textStyles.button, color: '#FFFFFF' },
   removeText: { color: colors.textMuted },
-  message: { color: colors.textMuted, fontSize: 12, textAlign: 'center' },
+  message: { ...textStyles.caption, color: colors.textMuted, textAlign: 'center' },
   
   photoHint: {
+    ...textStyles.caption,
     color: colors.textMuted,
-    fontSize: 12,
     textAlign: 'center',
     marginBottom: 8,
   },

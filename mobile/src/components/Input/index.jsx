@@ -1,3 +1,4 @@
+import textStyles from '../../theme/textStyles';
 import { Pressable, Text, TextInput, View } from 'react-native';
 
 import EyeIcon from '../icons/EyeIcon';
@@ -44,7 +45,7 @@ export default function Input({
           </Pressable>
         )}
       </View>
-      {error ? <Text accessibilityLiveRegion="polite" style={{ color: '#A63D40', fontSize: 12, marginTop: 6 }}>{error}</Text> : null}
+      {error ? <Text accessibilityLiveRegion="polite" style={{ ...textStyles.caption, color: '#A63D40', marginTop: 6 }}>{error}</Text> : null}
     </View>
   );
 }

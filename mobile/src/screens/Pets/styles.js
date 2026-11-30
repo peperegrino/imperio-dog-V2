@@ -5,6 +5,80 @@ import { colors } from '../../theme/colors';
 import { typography } from '../../theme/typography';
 
 export const styles = StyleSheet.create({
+  petIdentity: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 16,
+    paddingVertical: 8,
+  },
+  petIdentityText: {
+    flex: 1,
+    minWidth: 0,
+    gap: 6,
+  },
+  petAvatar: {
+    width: 96,
+    height: 96,
+    borderRadius: 48,
+    backgroundColor: '#F5EBE0',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  petName: {
+    ...textStyles.sectionTitle,
+    fontSize: 20,
+    lineHeight: 28,
+    color: '#332522',
+    textTransform: 'capitalize',
+  },
+  petBreed: {
+    ...textStyles.body,
+    color: '#786B65',
+  },
+  speciesBadge: {
+    alignSelf: 'flex-start',
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+    borderRadius: 20,
+    backgroundColor: '#F3E7E8',
+  },
+  speciesText: {
+    ...textStyles.label,
+    color: '#722F37',
+  },
+  petDivider: {
+    height: 1,
+    backgroundColor: '#E8DED5',
+    marginVertical: 16,
+  },
+  infoGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 14,
+  },
+  infoItem: {
+    width: '46%',
+    flexGrow: 1,
+    backgroundColor: '#FAF8F5',
+    padding: 12,
+    borderRadius: 10,
+    gap: 5,
+  },
+  infoLabel: {
+    ...textStyles.label,
+    color: '#786B65',
+  },
+  infoValue: {
+    ...textStyles.body,
+    color: '#332522',
+  },
+  notesBox: {
+    backgroundColor: '#FAF8F5',
+    borderRadius: 12,
+    padding: 14,
+    marginTop: 16,
+    gap: 6,
+  },
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,
