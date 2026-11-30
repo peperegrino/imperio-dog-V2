@@ -1,6 +1,6 @@
+import { showAlert } from '../../utils/alert';
 import { useMemo, useState } from 'react';
 import {
-  Alert,
   Modal,
   Pressable,
   ScrollView,
@@ -120,7 +120,7 @@ function ManagementHeader({ navigation }) {
             accessibilityLabel="Notificações"
             accessibilityRole="button"
             onPress={() =>
-              Alert.alert('Notificações', 'Você não tem notificações novas.')
+              showAlert('Notificações', 'Você não tem notificações novas.')
             }
             style={styles.notificationButton}
           >
@@ -337,7 +337,7 @@ export default function ManagementChargesScreen({ navigation }) {
   );
 
   function showUnavailableFlow(flowName) {
-    Alert.alert(
+    showAlert(
       flowName,
       'O seletor será conectado quando a integração de cadastros estiver disponível.',
     );
@@ -375,7 +375,7 @@ export default function ManagementChargesScreen({ navigation }) {
     setIsSubmitting(true);
     setTimeout(() => {
       setIsSubmitting(false);
-      Alert.alert(
+      showAlert(
         'Emissão indisponível',
         'A integração com o serviço de boletos ainda não está configurada.',
       );

@@ -1,6 +1,7 @@
 import ProfilePhoto from '../../components/ProfilePhoto';
 import { useState } from 'react';
-import { Alert, Platform, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
+import { showConfirm } from '../../utils/alert';
 import { Action, Card, date, Field, Message, money, Page, ResourceState, statusLabel, useResource } from '../../components/ConnectedUI';
 import { api } from '../../services/api';
 import { styles } from './styles';
@@ -42,15 +43,10 @@ export default function CustomerDetailsScreen({ navigation, route }) {
     }
   }
 
-  function confirmDelete(pet) {
-    const message = 'Deseja remover ' + pet.name + '?';
-    if (Platform.OS === 'web') {
-      if (window.confirm(message)) deletePet(pet);
-    } else {
-      Alert.alert('Remover pet', message, [
-        { text: 'Cancelar', style: 'cancel' },
-        { text: 'Remover', style: 'destructive', onPress: () => deletePet(pet) }
-      ]);
+
+  async function confirmDelete(pet) {
+    if (await showConfirm('Remover pet', 'Deseja remover ' + pet.name + '?', 'Remover')) {
+      await deletePet(pet);
     }
   }
 

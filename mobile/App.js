@@ -5,6 +5,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import FontLoading from './src/components/FontLoading';
 import { AuthProvider } from './src/contexts/AuthContext';
 import Navigation from './src/navigation';
+import AppDialog from './src/components/AppDialog';
 
 export default function App() {
   const [introFinished, setIntroFinished] = useState(false);
@@ -37,6 +38,7 @@ export default function App() {
     <SafeAreaProvider>
       <AuthProvider>
         <Navigation />
+        <AppDialog />
       </AuthProvider>
     </SafeAreaProvider>
   );

@@ -1,28 +1,35 @@
-import { Alert, Platform } from 'react-native';
 
-export function showAlert(title, message) {
-  if (Platform.OS === 'web') {
-    window.alert([title, message].filter(Boolean).join('\n\n'));
-    return;
-  }
+let listener = null;
+let queue = [];
 
-  Alert.alert(title, message);
+export function subscribeDialogs(callback) {
+  listener = callback;
+  callback(queue[0] || null);
+
+  return () => {
+    listener = null;
+    queue.forEach(item => item.resolve(false));
+    queue = [];
+  };
 }
 
-export function showConfirm(title, message) {
-  if (Platform.OS === 'web') {
-    return Promise.resolve(window.confirm([title, message].filter(Boolean).join('\n\n')));
-  }
-
-  return new Promise((resolve) => {
-    Alert.alert(
-      title,
-      message,
-      [
-        { text: 'Cancelar', style: 'cancel', onPress: () => resolve(false) },
-        { text: 'Confirmar', style: 'destructive', onPress: () => resolve(true) },
-      ],
-      { cancelable: true, onDismiss: () => resolve(false) },
-    );
+function enqueue(title, message, confirm, confirmLabel) {
+  return new Promise(resolve => {
+    queue.push({ title, message, confirm, confirmLabel, resolve });
+    listener?.(queue[0]);
   });
+}
+
+export function closeDialog(result) {
+  const current = queue.shift();
+  current?.resolve(result);
+  listener?.(queue[0] || null);
+}
+
+export function showAlert(title, message) {
+  void enqueue(title, message, false, 'OK');
+}
+
+export function showConfirm(title, message, confirmLabel = 'Confirmar') {
+  return enqueue(title, message, true, confirmLabel);
 }
