@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react';
 import {
   KeyboardAvoidingView,
+  Modal,
+  FlatList,
+  TextInput,
+  ActivityIndicator,
   Platform,
   Pressable,
   ScrollView,
@@ -8,6 +12,8 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { SvgXml } from 'react-native-svg';
 
 import Button from '../../components/Button';
 import Input from '../../components/Input';
@@ -43,9 +49,13 @@ export default function SignupScreen({ navigation }) {
   const clearError = key => setErrors(previous => ({ ...previous, [key]: undefined, form: undefined }));
   const [address, setAddress] = useState({});
   const [cities, setCities] = useState([]);
-  const [ufOpen, setUfOpen] = useState(false);
+  const [picker, setPicker] = useState(null);
+  const [query, setQuery] = useState('');
+  const [searchFocused, setSearchFocused] = useState(false);
+  const [selectedUf, setSelectedUf] = useState('');
+  const [citiesLoading, setCitiesLoading] = useState(true);
   const states = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
-  const [cityOpen, setCityOpen] = useState(false);
+
   const [cityError, setCityError] = useState(false);
 
   useEffect(() => {
@@ -63,16 +73,31 @@ export default function SignupScreen({ navigation }) {
               city['regiao-imediata']?.['regiao-intermediaria']?.UF?.sigla
         })).filter(city => city.uf));
       })
-      .catch(() => { if (active) setCityError(true); });
+      .catch(() => { if (active) setCityError(true); })
+      .finally(() => { if (active) setCitiesLoading(false); });
     return () => { active = false; };
   }, []);
 
   const normalize = text => String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+
   const matchingCities = cities.filter(city =>
-    (!address.federalUnit || city.uf === address.federalUnit) &&
-    normalize(city.name).includes(normalize(address.city))
-  ).slice(0, 20);
+    (!selectedUf || city.uf === selectedUf) &&
+    normalize(city.name).includes(normalize(query.trim()))
+  );
+
+  function openPicker(type) {
+    setQuery('');
+    setSelectedUf(address.federalUnit || '');
+    setPicker(type);
+  }
+
+  function selectCity(city) {
+    setAddress(previous => ({ ...previous, city: city.name, federalUnit: city.uf }));
+    setErrors(previous => ({ ...previous, city: undefined, federalUnit: undefined, form: undefined }));
+    setPicker(null);
+  }
+
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -116,14 +141,12 @@ export default function SignupScreen({ navigation }) {
     }
     if (key === 'federalUnit') {
       value = value.replace(/[^a-z]/gi, '').toUpperCase().slice(0, 2);
-      setUfOpen(true);
-      setAddress(previous => ({ ...previous, federalUnit: value, city: '' }));
+      setAddress(previous => ({ ...previous, federalUnit: value, city: previous.federalUnit === value ? previous.city : '' }));
       return;
     }
     if (key === 'streetNumber') value = value.replace(/\D/g, '').slice(0, 7);
 
     if (key === 'city') {
-      setCityOpen(true);
       setAddress(previous => ({ ...previous, city: value }));
       return;
     }
@@ -178,7 +201,7 @@ export default function SignupScreen({ navigation }) {
       next.neighborhood = 'Informe o bairro.';
     if (!address.city?.trim() || address.city.trim().length > 40)
       next.city = 'Informe a cidade.';
-    if (!/^[A-Za-z]{2}$/.test(String(address.federalUnit || '').trim()))
+    if (!states.includes(String(address.federalUnit || '').trim()))
       next.federalUnit = 'Informe a UF.';
 
     setErrors(next);
@@ -279,105 +302,54 @@ export default function SignupScreen({ navigation }) {
             </View>
 
             
-<Text style={styles.sectionTitle}>02 - Dados pessoais</Text>
-{[addressFields.slice(0, 2)].map((group, index) => (
-  <View key={index} style={styles.fieldRow}>
-    {group.map(([key, label]) => (
-              <View key={key} style={[styles.field, { flex: key === 'federalUnit' ? 0.35 : key === 'zipCode' || key === 'streetNumber' ? 0.65 : 1, minWidth: 0 }]}>
-                <Input error={errors[key]} label={label} value={address[key] || ''}
-                  keyboardType={['phone', 'cpf', 'zipCode', 'streetNumber'].includes(key) ? 'number-pad' : 'default'}
-                  onChangeText={(value) => updateAddress(key, value)} />
-                {key === 'federalUnit' && (
-                  <Pressable onPress={() => setUfOpen(!ufOpen)} style={{ paddingVertical: 8 }}>
-                    <Text style={{ color: '#722F37', fontSize: 12 }}>Selecionar UF</Text>
-                  </Pressable>
-                )}
-                {key === 'federalUnit' && ufOpen && states.map(uf => (
-                  <Pressable key={uf} onPress={() => {
-                    setAddress(previous => ({ ...previous, federalUnit: uf, city: previous.federalUnit === uf ? previous.city : '' }));
-                    clearError('federalUnit');
-                    setUfOpen(false);
-                    setCityOpen(true);
-                  }} style={{ padding: 10, borderBottomWidth: 1, borderColor: '#E8DED5' }}>
-                    <Text style={{ color: '#722F37' }}>{uf}</Text>
-                  </Pressable>
-                ))}
-                {key === 'city' && (
-                  <Pressable onPress={() => setCityOpen(!cityOpen)} style={{ paddingVertical: 8 }}>
-                    <Text style={{ color: '#722F37', fontSize: 12 }}>Selecionar cidade</Text>
-                  </Pressable>
-                )}
-                {key === 'city' && cityOpen && matchingCities.map(city => (
-                  <Pressable key={city.id}
-                    onPress={() => {
-                      setAddress(previous => ({ ...previous, city: city.name, federalUnit: city.uf }));
-                      setCityOpen(false);
-                      clearError('city');
-                      clearError('federalUnit');
-                    }}
-                    style={{ padding: 12, borderBottomWidth: 1, borderColor: '#E8DED5', backgroundColor: '#FAF8F5' }}>
-                    <Text style={{ color: '#722F37' }}>{city.name} - {city.uf}</Text>
-                  </Pressable>
-                ))}
-                {key === 'city' && cityError && (
-                  <Text style={{ color: '#722F37', marginTop: 8 }}>Informe a cidade e UF manualmente.</Text>
-                )}
-              </View>
-            ))}
-  </View>
-))}
 
-<Text style={styles.sectionTitle}>03 - Endereço</Text>
-{[
-  addressFields.slice(2, 4),
-  addressFields.slice(4, 6),
-  addressFields.slice(6, 8)
-].map((group, index) => (
-  <View key={index} style={styles.fieldRow}>
-    {group.map(([key, label]) => (
-              <View key={key} style={[styles.field, { flex: key === 'federalUnit' ? 0.35 : key === 'zipCode' || key === 'streetNumber' ? 0.65 : 1, minWidth: 0 }]}>
-                <Input error={errors[key]} label={label} value={address[key] || ''}
-                  keyboardType={['phone', 'cpf', 'zipCode', 'streetNumber'].includes(key) ? 'number-pad' : 'default'}
-                  onChangeText={(value) => updateAddress(key, value)} />
-                {key === 'federalUnit' && (
-                  <Pressable onPress={() => setUfOpen(!ufOpen)} style={{ paddingVertical: 8 }}>
-                    <Text style={{ color: '#722F37', fontSize: 12 }}>Selecionar UF</Text>
-                  </Pressable>
-                )}
-                {key === 'federalUnit' && ufOpen && states.map(uf => (
-                  <Pressable key={uf} onPress={() => {
-                    setAddress(previous => ({ ...previous, federalUnit: uf, city: previous.federalUnit === uf ? previous.city : '' }));
-                    clearError('federalUnit');
-                    setUfOpen(false);
-                    setCityOpen(true);
-                  }} style={{ padding: 10, borderBottomWidth: 1, borderColor: '#E8DED5' }}>
-                    <Text style={{ color: '#722F37' }}>{uf}</Text>
-                  </Pressable>
+            <Text style={styles.sectionTitle}>02 - Dados pessoais</Text>
+            <View style={styles.fieldRow}>
+              {addressFields.slice(0, 2).map(([key, label]) => (
+                <View key={key} style={[styles.field, { flex: 1, minWidth: 0 }]}>
+                  <Input label={label} error={errors[key]} value={address[key] || ''}
+                    keyboardType="number-pad"
+                    onChangeText={value => updateAddress(key, value)} />
+                </View>
+              ))}
+            </View>
+
+            <Text style={styles.sectionTitle}>03 - Endereço</Text>
+            {[addressFields.slice(2, 4), addressFields.slice(4, 6)].map((group, index) => (
+              <View key={index} style={styles.fieldRow}>
+                {group.map(([key, label]) => (
+                  <View key={key} style={[styles.field, { flex: ['zipCode', 'streetNumber'].includes(key) ? 0.65 : 1, minWidth: 0 }]}>
+                    <Input label={label} error={errors[key]} value={address[key] || ''}
+                      keyboardType={['zipCode', 'streetNumber'].includes(key) ? 'number-pad' : 'default'}
+                      onChangeText={value => updateAddress(key, value)} />
+                  </View>
                 ))}
-                {key === 'city' && (
-                  <Pressable onPress={() => setCityOpen(!cityOpen)} style={{ paddingVertical: 8 }}>
-                    <Text style={{ color: '#722F37', fontSize: 12 }}>Selecionar cidade</Text>
-                  </Pressable>
-                )}
-                {key === 'city' && cityOpen && matchingCities.map(city => (
-                  <Pressable key={city.id}
-                    onPress={() => {
-                      setAddress(previous => ({ ...previous, city: city.name, federalUnit: city.uf }));
-                      setCityOpen(false);
-                      clearError('city');
-                      clearError('federalUnit');
-                    }}
-                    style={{ padding: 12, borderBottomWidth: 1, borderColor: '#E8DED5', backgroundColor: '#FAF8F5' }}>
-                    <Text style={{ color: '#722F37' }}>{city.name} - {city.uf}</Text>
-                  </Pressable>
-                ))}
-                {key === 'city' && cityError && (
-                  <Text style={{ color: '#722F37', marginTop: 8 }}>Informe a cidade e UF manualmente.</Text>
-                )}
               </View>
             ))}
-  </View>
-))}
+
+            <View style={styles.fieldRow}>
+              {[['city', 'Cidade'], ['federalUnit', 'UF']].map(([key, label]) => (
+                <View key={key} style={[styles.field, { flex: key === 'city' ? 1 : 0.4, minWidth: 0 }]}>
+                  {cityError ? (
+                    <Input label={label} error={errors[key]} value={address[key] || ''}
+                      onChangeText={value => updateAddress(key, value)} />
+                  ) : (
+                    <>
+                      <Text style={styles.pickerLabel}>{label}</Text>
+                      <Pressable accessibilityRole="button" onPress={() => openPicker(key)}
+                        style={[styles.pickerField, errors[key] && { borderWidth: 1, borderColor: '#A63D40' }]}>
+                        <Text numberOfLines={1} style={styles.pickerValue}>
+                          {address[key] || 'Selecionar'}
+                        </Text>
+                        <Text style={{ color: '#722F37' }}>{'\u2304'}</Text>
+                      </Pressable>
+                      {errors[key] ? <Text style={styles.pickerError}>{errors[key]}</Text> : null}
+                    </>
+                  )}
+                </View>
+              ))}
+            </View>
+            {cityError && <Text style={styles.pickerError}>Consulta indisponível. Informe a cidade e UF manualmente.</Text>}
 
 {errors.form ? <Text accessibilityLiveRegion="polite" style={{ color: '#A63D40', padding: 12, marginTop: 16, backgroundColor: '#FCEEEE', borderRadius: 10 }}>{errors.form}</Text> : null}
 <View style={styles.submitButton}>
@@ -396,7 +368,91 @@ export default function SignupScreen({ navigation }) {
             </Pressable>
           </View>
         </ScrollView>
+
       </KeyboardAvoidingView>
+
+      <Modal visible={Boolean(picker)} transparent animationType="slide"
+        onRequestClose={() => setPicker(null)}>
+        <View style={styles.modalOverlay}>
+          <Pressable style={{ flex: 1 }} onPress={() => setPicker(null)} accessibilityLabel="Fechar seletor" />
+          <View style={[styles.modalSheet, picker === 'city' && !citiesLoading && matchingCities.length <= 5 && { height: undefined, minHeight: 320, maxHeight: '82%' }]}>
+            <View style={styles.modalHandle} />
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>{picker === 'federalUnit' ? 'Estado' : 'Cidade'}</Text>
+              <Pressable accessibilityRole="button" accessibilityLabel="Fechar" onPress={() => setPicker(null)} style={{ padding: 12 }}>
+                <SvgXml width={22} height={22} xml={'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#722F37" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>'} />
+              </Pressable>
+            </View>
+
+            {picker === 'federalUnit' ? (
+              <FlatList data={states} keyExtractor={item => item}
+                renderItem={({ item }) => (
+                  <Pressable style={styles.optionRow} onPress={() => {
+                    setAddress(previous => ({ ...previous, federalUnit: item, city: previous.federalUnit === item ? previous.city : '' }));
+                    clearError('federalUnit');
+                    setSelectedUf(item);
+                    setQuery('');
+                    setPicker('city');
+                  }}>
+                    <Text style={styles.optionText}>{item}</Text>
+                    <View style={[styles.radio, address.federalUnit === item && styles.radioSelected]} />
+                  </Pressable>
+                )} />
+            ) : (
+              <>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false}
+                  style={{ flexGrow: 0, marginBottom: 16 }}
+                  keyboardShouldPersistTaps="handled">
+                  {['', ...(selectedUf ? [selectedUf] : []), ...states.filter(uf => uf !== selectedUf)].map(uf => (
+                    <Pressable key={uf || 'all'} onPress={() => setSelectedUf(uf)}
+                      style={[styles.ufChip, selectedUf === uf && styles.ufChipActive]}>
+                      <Text style={{ color: selectedUf === uf ? '#FFFFFF' : '#722F37' }}>
+                        {uf || 'Todos'}
+                      </Text>
+                    </Pressable>
+                  ))}
+                </ScrollView>
+
+                <View style={[styles.searchBox, searchFocused && styles.searchBoxFocused]}>
+                  <SvgXml width={20} height={20} xml={'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#722F37" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>'} />
+                  <TextInput style={[styles.searchInput, Platform.OS === 'web' && { outlineStyle: 'none' }]}
+                    value={query} onChangeText={setQuery}
+                    onFocus={() => setSearchFocused(true)}
+                    onBlur={() => setSearchFocused(false)}
+                    placeholder="Buscar cidade..."
+                    placeholderTextColor="#8A7772" />
+                  {query ? <Pressable accessibilityLabel="Limpar pesquisa" onPress={() => setQuery('')}>
+                    <Text style={{ color: '#722F37', fontSize: 20 }}>{'\u00d7'}</Text>
+                  </Pressable> : null}
+                </View>
+
+                <Text style={styles.resultsCount}>{matchingCities.length} cidades encontradas</Text>
+
+                {citiesLoading ? (
+                  <ActivityIndicator color="#722F37" style={{ margin: 24 }} />
+                ) : (
+                  <FlatList data={matchingCities}
+                    keyExtractor={item => String(item.id)}
+                    keyboardShouldPersistTaps="handled"
+                    initialNumToRender={20}
+                    renderItem={({ item }) => (
+                      <Pressable style={styles.optionRow} onPress={() => selectCity(item)}>
+                        <Text style={styles.optionText}>{item.name} - {item.uf}</Text>
+                        <View style={[styles.radio, address.city === item.name && address.federalUnit === item.uf && styles.radioSelected]} />
+                      </Pressable>
+                    )}
+                    ListEmptyComponent={
+                      <View style={{ padding: 24, alignItems: 'center' }}>
+                        <Text style={styles.modalTitle}>Nenhuma cidade encontrada</Text>
+                        <Text style={styles.resultsCount}>Confira a pesquisa ou selecione outro estado.</Text>
+                      </View>
+                    } />
+                )}
+              </>
+            )}
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
