@@ -17,8 +17,6 @@ export default function ScreenPlaceholder({
         <Text style={styles.headerTitle}>{title}</Text>
         <ProfileButton
           onPress={() => navigation.navigate('Profile', { homeRoute })}
-          size={32}
-          iconSize={16}
         />
       </View>
       <ScrollView

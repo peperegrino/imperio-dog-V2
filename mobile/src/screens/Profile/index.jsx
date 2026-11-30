@@ -1,4 +1,5 @@
-import StandardBackIcon from '../../components/StandardBackIcon';
+import ScreenHeader from '../../components/ScreenHeader';
+import useResponsive from '../../hooks/useResponsive';
 import { useState } from 'react';
 import {
   Pressable,
@@ -15,7 +16,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { api } from '../../services/api';
 import { ResourceState, useResource } from '../../components/ConnectedUI';
 import ProfilePhoto from '../../components/ProfilePhoto';
-import AppNavigation, { ProfileButton } from '../../components/AppNavigation';
+import AppNavigation from '../../components/AppNavigation';
 import { showAlert } from '../../utils/alert';
 import { colors } from '../../theme/colors';
 
@@ -132,6 +133,7 @@ function ProfileField({ label, value, icon, editing, onChangeText, last = false 
 }
 
 export default function ProfileScreen({ navigation }) {
+  const desktopLayout = useResponsive().isDesktop;
   const { session, signOut } = useAuth();
   const admin = session.role === 'ADMIN';
   const homeRoute = admin ? 'Admin' : 'Home';
@@ -171,20 +173,12 @@ export default function ProfileScreen({ navigation }) {
   };
 
   return (
-    <SafeAreaView edges={['top', 'left', 'right']} style={styles.safeArea}>
+    <SafeAreaView edges={['top', 'left', 'right']} style={[styles.safeArea, desktopLayout && { maxWidth: '100%', alignSelf: 'stretch' }]}>
       <StatusBar barStyle="dark-content" backgroundColor={colors.surface} />
-      <View style={styles.header}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Voltar" onPress={navigateBack} style={styles.headerBack}>
-          <StandardBackIcon />
-        </Pressable>
-        <Text style={styles.headerTitle}>Perfil</Text>
-        <View style={styles.headerActions}>
-          <ProfileButton onPress={() => navigation.navigate("Profile", { homeRoute })} size={30} iconSize={15} />
-        </View>
-      </View>
+      <ScreenHeader title="Perfil" onBack={navigateBack} onProfile={() => navigation.navigate('Profile', { homeRoute })} />
 
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[styles.scrollContent, desktopLayout && { width: '100%', maxWidth: 1440, paddingHorizontal: 32, paddingBottom: 40 }]}
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.pageIntro}>
@@ -193,7 +187,7 @@ export default function ProfileScreen({ navigation }) {
         </View>
 
         <ResourceState resource={account} />
-        <View style={styles.identityCard}>
+        <View style={[styles.identityCard, desktopLayout && { width: '100%', maxWidth: 600, alignSelf: 'center' }]}>
           <View style={styles.identityCenter}>
             <ProfilePhoto
               path="/account/me/photo"
@@ -209,10 +203,10 @@ export default function ProfileScreen({ navigation }) {
             <ProfileIcon name="email" size={14} color="#B58C63" />
             <Text style={styles.contactValue}>{profile.email}</Text>
           </View>
-          <View style={styles.contactPill}>
+          {profile.phone ? <View style={styles.contactPill}>
             <ProfileIcon name="phone" size={14} color="#B58C63" />
             <Text style={styles.contactValue}>{profile.phone}</Text>
-          </View>
+          </View> : null}
         </View>
 
         {!admin && <View style={styles.section}>

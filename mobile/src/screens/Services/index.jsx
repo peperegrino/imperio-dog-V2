@@ -1,4 +1,6 @@
-import StandardBackIcon from '../../components/StandardBackIcon';
+import ScreenHeader from '../../components/ScreenHeader';
+
+import useResponsive from '../../hooks/useResponsive';
 import { useState } from 'react';
 import {
   KeyboardAvoidingView,
@@ -125,6 +127,7 @@ function ServiceCard({ service, onEdit }) {
 }
 
 export default function ServicesScreen({ navigation, route }) {
+  const desktopLayout = useResponsive().isDesktop;
   const homeRoute = route.params?.homeRoute || 'Admin';
   const insets = useSafeAreaInsets();
   const resource = useResource('/admin/services');
@@ -203,28 +206,13 @@ export default function ServicesScreen({ navigation, route }) {
   };
 
   return (
-    <SafeAreaView edges={['top', 'left', 'right']} style={styles.safeArea}>
+    <SafeAreaView edges={['top', 'left', 'right']} style={[styles.safeArea, desktopLayout && { width: '100%', maxWidth: '100%', alignSelf: 'stretch' }]}>
       <StatusBar barStyle="dark-content" backgroundColor={colors.surface} />
-      <View style={styles.header}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Voltar" onPress={handleBack} style={styles.backButton}>
-          <StandardBackIcon />
-        </Pressable>
-        <Text style={styles.headerTitle}>Serviços e preços</Text>
-        <View style={styles.headerActions}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Perfil do administrador"
-            onPress={() => navigation?.navigate('Profile', { homeRoute })}
-            style={styles.profileButton}
-          >
-            <Icon name="profile" size={20} color={colors.white} />
-          </Pressable>
-        </View>
-      </View>
+      <ScreenHeader title="Serviços e preços" onBack={handleBack} onProfile={() => navigation.navigate('Profile', { homeRoute })} />
 
       <ScrollView
         style={styles.scroll}
-        contentContainerStyle={[styles.content, { paddingBottom: Math.max(insets.bottom, 20) + 30 }]}
+        contentContainerStyle={[styles.content, { paddingBottom: Math.max(insets.bottom, 20) + 30 }, desktopLayout && { width: '100%', maxWidth: 1440, alignSelf: 'center', paddingHorizontal: 32, paddingBottom: 40 }]}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
@@ -274,9 +262,11 @@ export default function ServicesScreen({ navigation, route }) {
           <Text style={styles.savedMessage}>{services.length} serviços</Text>
         </ScrollView>
 
-        <View style={styles.servicesList}>
+        <View style={[styles.servicesList, desktopLayout && { flexDirection: 'row', flexWrap: 'wrap', gap: 20 }]}>
           {filteredServices.map((service) => (
-            <ServiceCard key={service.id} service={service} onEdit={() => openEdit(service)} />
+            <View key={service.id} style={desktopLayout ? { width: '48%', flexGrow: 1, maxWidth: '49%' } : undefined}>
+              <ServiceCard service={service} onEdit={() => openEdit(service)} />
+            </View>
           ))}
           {!resource.loading && !resource.error && !filteredServices.length ? <Text style={styles.emptyState}>Nenhum serviço encontrado.</Text> : null}
         </View>

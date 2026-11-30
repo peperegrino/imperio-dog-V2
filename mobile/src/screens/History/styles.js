@@ -1,3 +1,4 @@
+import textStyles from '../../theme/textStyles';
 import { StyleSheet } from 'react-native';
 
 import { colors } from '../../theme/colors';
@@ -9,14 +10,16 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   header: {
-    minHeight: 58,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 18,
-    backgroundColor: colors.surface,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#EEE8E1',
+    height: undefined,
+    minHeight: 80,
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    backgroundColor: '#FFFFFF',
+    borderBottomWidth: 1,
+    borderBottomColor: '#E8DED5',
   },
   backButton: {
     width: 36,
@@ -25,11 +28,14 @@ export const styles = StyleSheet.create({
   },
   backMark: { color: colors.primary, fontSize: 24, lineHeight: 36 },
   headerTitle: {
+    color: '#722F37',
+    fontSize: 18,
+    lineHeight: 26,
+    fontFamily: 'PlusJakartaSans_600SemiBold',
+    textAlign: 'left',
     flex: 1,
-    color: colors.textMuted,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 15,
-    textAlign: 'center',
+    minWidth: 0,
+    marginLeft: 16,
   },
   scrollContent: {
     width: '100%',
@@ -43,24 +49,19 @@ export const styles = StyleSheet.create({
     marginBottom: 18,
   },
   eyebrow: {
+    ...textStyles.label,
     color: colors.brown,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 10,
-    letterSpacing: 1,
+    letterSpacing: 1
   },
   title: {
+    ...textStyles.pageTitle,
     marginTop: 5,
-    color: colors.textMuted,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 22,
-    lineHeight: 30,
+    color: colors.textMuted
   },
   description: {
+    ...textStyles.body,
     marginTop: 5,
-    color: colors.textGray,
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 13,
-    lineHeight: 20,
+    color: colors.textGray
   },
   summaryCard: {
     marginBottom: 20,
@@ -79,10 +80,8 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   summaryValue: {
-    color: colors.primary,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 20,
-    lineHeight: 26,
+    ...textStyles.metric,
+    color: colors.primary
   },
   summaryPaid: {
     color: '#2D5A43',
@@ -91,10 +90,9 @@ export const styles = StyleSheet.create({
     color: '#8A6237',
   },
   summaryLabel: {
+    ...textStyles.label,
     marginTop: 3,
-    color: colors.textGray,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 11,
+    color: colors.textGray
   },
   summaryDivider: {
     width: StyleSheet.hairlineWidth,
@@ -110,16 +108,13 @@ export const styles = StyleSheet.create({
     borderRadius: 14,
   },
   noticeTitle: {
-    color: colors.textMuted,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 12,
+    ...textStyles.cardTitle,
+    color: colors.textMuted
   },
   noticeText: {
+    ...textStyles.caption,
     marginTop: 4,
-    color: colors.textGray,
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 11,
-    lineHeight: 17,
+    color: colors.textGray
   },
   filterList: {
     columnGap: 8,
@@ -139,9 +134,8 @@ export const styles = StyleSheet.create({
     borderColor: colors.primary,
   },
   filterText: {
-    color: colors.textMuted,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 11,
+    ...textStyles.label,
+    color: colors.textMuted
   },
   filterTextSelected: {
     color: colors.white,
@@ -173,9 +167,8 @@ export const styles = StyleSheet.create({
     borderRadius: 12,
   },
   receiptMark: {
-    color: colors.primary,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 11,
+    ...textStyles.label,
+    color: colors.primary
   },
   cardHeading: {
     flex: 1,
@@ -183,16 +176,13 @@ export const styles = StyleSheet.create({
     marginHorizontal: 10,
   },
   chargeTitle: {
-    color: colors.textMuted,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 12,
-    lineHeight: 18,
+    ...textStyles.cardTitle,
+    color: colors.textMuted
   },
   chargeId: {
+    ...textStyles.caption,
     marginTop: 2,
-    color: colors.textGray,
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 10,
+    color: colors.textGray
   },
   statusPill: {
     paddingHorizontal: 9,
@@ -218,8 +208,7 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F1F0EF',
   },
   statusText: {
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 9,
+    ...textStyles.label
   },
   statusText_paid: {
     color: '#2D5A43',
@@ -250,16 +239,14 @@ export const styles = StyleSheet.create({
     marginBottom: 8,
   },
   detailLabel: {
-    color: colors.textGray,
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 10,
+    ...textStyles.label,
+    color: colors.textGray
   },
   detailValue: {
+    ...textStyles.caption,
     maxWidth: '68%',
     color: colors.textMuted,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 10,
-    textAlign: 'right',
+    textAlign: 'right'
   },
   cardFooter: {
     flexDirection: 'row',
@@ -268,15 +255,13 @@ export const styles = StyleSheet.create({
     marginTop: 3,
   },
   dateValue: {
+    ...textStyles.caption,
     marginTop: 3,
-    color: colors.textMuted,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 11,
+    color: colors.textMuted
   },
   amount: {
-    color: colors.primary,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 16,
+    ...textStyles.amount,
+    color: colors.primary
   },
   emptyState: {
     alignItems: 'center',
@@ -285,15 +270,13 @@ export const styles = StyleSheet.create({
     borderRadius: 16,
   },
   emptyTitle: {
-    color: colors.textMuted,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 14,
+    ...textStyles.cardTitle,
+    color: colors.textMuted
   },
   emptyDescription: {
+    ...textStyles.body,
     marginTop: 5,
     color: colors.textGray,
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 12,
-    textAlign: 'center',
+    textAlign: 'center'
   },
 });

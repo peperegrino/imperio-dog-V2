@@ -1,3 +1,6 @@
+import ScreenHeader from '../../components/ScreenHeader';
+
+import useResponsive from '../../hooks/useResponsive';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { Pressable, ScrollView, Text, View } from 'react-native';
@@ -125,9 +128,9 @@ function SectionHeading({ title, action, onAction }) {
   );
 }
 
-function ChargeSummaryCard({ item }) {
+function ChargeSummaryCard({ item, wide }) {
   return (
-    <View style={styles.summaryCard}>
+    <View style={[styles.summaryCard, wide && { width: '24%', minHeight: 132, height: 'auto' }]}>
       <View style={styles.summaryTopRow}>
         <Text style={styles.summaryLabel}>{item.label}</Text>
         <HomeIcon name={item.icon} />
@@ -188,6 +191,8 @@ function BottomTab({ label, icon, active, disabled, onPress }) {
 
 export default function AdminScreen({ navigation }) {
   const { signOut } = useAuth();
+  const { width, isDesktop, isTablet } = useResponsive();
+  const expanded = isDesktop || isTablet;
   const [profile, setProfile] = useState(null);
   const [charges, setCharges] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -262,7 +267,7 @@ export default function AdminScreen({ navigation }) {
   async function sair() {
     try {
 
-      await signOut();
+      await signOut();
     } catch (error) {
       showAlert('Não foi possível sair', error.message || 'Tente novamente.');
     }
@@ -271,29 +276,11 @@ export default function AdminScreen({ navigation }) {
   return (
     <SafeAreaView edges={['top', 'left', 'right', 'bottom']} style={styles.safeArea}>
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[styles.scrollContent, expanded && { paddingHorizontal: 32, paddingBottom: 32 }]}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.pageContent}>
-          <View style={styles.header}>
-            <SideMenu navigation={navigation} currentRoute="Admin" onLogout={sair} buttonStyle={styles.headerIconButton} />
-            <Text style={styles.headerTitle}>Painel da Equipe</Text>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Abrir perfil"
-              onPress={() => goTo('Profile')}
-              style={styles.profileButton}
-            >
-              <HomeIcon name="financeBadge" />
-            </Pressable>
-            <Pressable
-              accessibilityRole="button"
-              onPress={sair}
-              style={styles.logoutButton}
-            >
-              <Text style={styles.logoutLabel}>Sair</Text>
-            </Pressable>
-          </View>
+        <View style={[styles.pageContent, expanded && { maxWidth: 1440 }]}>
+          <ScreenHeader title="Painel da Equipe" leading={!isDesktop && <SideMenu navigation={navigation} currentRoute="Admin" onLogout={sair} buttonStyle={styles.headerIconButton} />} onProfile={() => goTo('Profile')} actions={!isDesktop && <Pressable accessibilityRole="button" onPress={sair} style={styles.logoutButton}><Text style={styles.logoutLabel}>Sair</Text></Pressable>} />
 
           <View style={styles.greeting}>
             <View style={styles.greetingCopy}>
@@ -308,7 +295,7 @@ export default function AdminScreen({ navigation }) {
               style={styles.clientButton}
             >
               <HomeIcon name="addCircle" />
-              <Text style={styles.clientButtonText}>Cliente</Text>
+              <Text style={styles.clientButtonText}>{isDesktop ? "Novo cliente" : "Cliente"}</Text>
             </Pressable>
           </View>
 
@@ -325,7 +312,7 @@ export default function AdminScreen({ navigation }) {
             </View>
           ) : (
             <>
-              <View style={styles.financialCard}>
+              <View style={[styles.financialCard, isDesktop && { height: 150, marginTop: 24 }]}>
                 <View style={styles.financialTopRow}>
                   <Text style={styles.financialLabel}>RESUMO FINANCEIRO</Text>
                   <HomeIcon name="financeWallet" />
@@ -343,7 +330,7 @@ export default function AdminScreen({ navigation }) {
               <View style={styles.section}>
                 <SectionHeading title="Resumo das cobranças" action="Ver faturas" onAction={() => goTo('CustomerCharges')} />
                 <View style={styles.summaryGrid}>
-                  {summaryCards.map((item) => <ChargeSummaryCard key={item.label} item={item} />)}
+                  {summaryCards.map((item) => <ChargeSummaryCard key={item.label} item={item} wide={width >= 1280} />)}
                 </View>
               </View>
 
@@ -414,7 +401,7 @@ export default function AdminScreen({ navigation }) {
         </View>
       </ScrollView>
 
-      <View style={styles.bottomNavigation}>
+      <View style={[styles.bottomNavigation, isDesktop && { display: 'none' }]}>
         <BottomTab label="Início" icon="home" active disabled />
         <BottomTab label="Faturas" icon="invoices" onPress={() => goTo('CustomerCharges')} />
         <BottomTab label="Histórico" icon="history" onPress={() => goTo('History')} />

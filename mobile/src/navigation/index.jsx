@@ -1,3 +1,7 @@
+import { useState } from 'react';
+import DesktopSidebar from '../components/DesktopSidebar';
+import useResponsive from '../hooks/useResponsive';
+import { showAlert } from '../utils/alert';
 import {
   createNavigationContainerRef,
   NavigationContainer,
@@ -54,7 +58,22 @@ const linking = {
 };
 
 export default function Navigation() {
-  const { session, sessionExpired, isLoading, initializationError } = useAuth();
+  const { session, sessionExpired, isLoading, initializationError, signOut } = useAuth();
+  const { isDesktop, isTablet } = useResponsive();
+  const [activeRoute, setActiveRoute] = useState(null);
+  const desktop = Boolean(session && !sessionExpired && isDesktop);
+
+  function updateRoute() {
+    setActiveRoute(navigationRef.getCurrentRoute()?.name);
+  }
+
+  async function logout() {
+    try {
+      await signOut();
+    } catch (error) {
+      showAlert('Não foi possível sair', error.message);
+    }
+  }
 
   if (isLoading) {
     return <FontLoading />;
@@ -87,12 +106,35 @@ export default function Navigation() {
   }
 
   return (
-    <View style={styles.viewport}>
-      <View style={[styles.appContent, !session && styles.authContent]}>
+    <View style={[styles.viewport, desktop && { flexDirection: 'row' }]}>
+      {desktop && (
+        <DesktopSidebar
+          role={session.role}
+          activeRoute={activeRoute || (session.role === 'ADMIN' ? 'Admin' : 'Home')}
+          onNavigate={route => {
+            if (navigationRef.isReady()) {
+              navigationRef.navigate(route, {
+                homeRoute: session.role === 'ADMIN' ? 'Admin' : 'Home',
+              });
+            }
+          }}
+          onLogout={logout}
+        />
+      )}
+      <View style={[
+        styles.appContent,
+        session && isTablet && { maxWidth: 760 },
+        desktop && { maxWidth: '100%', width: 0, flex: 1, minWidth: 0, alignSelf: 'stretch' },
+        !session && styles.authContent,
+      ]}>
         <NavigationContainer
           ref={navigationRef}
           linking={linking}
-          onReady={handleNavigationReady}
+          onReady={() => {
+            handleNavigationReady();
+            updateRoute();
+          }}
+          onStateChange={updateRoute}
         >
           <Stack.Navigator
             initialRouteName={

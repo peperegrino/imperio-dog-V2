@@ -1,9 +1,10 @@
-import StandardBackIcon from '../../components/StandardBackIcon';
+import ScreenHeader from '../../components/ScreenHeader';
+import useResponsive from '../../hooks/useResponsive';
 import { useState } from 'react';
 import { Pressable, ScrollView, StatusBar, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import AppNavigation, { ProfileButton } from '../../components/AppNavigation';
+import AppNavigation from '../../components/AppNavigation';
 import ChargeFilters from '../../components/ChargeFilters';
 import { useAuth } from '../../contexts/AuthContext';
 import { date, Field, money, statusLabel, ResourceState, useResource } from '../../components/ConnectedUI';
@@ -73,6 +74,7 @@ function ChargeHistoryCard({ charge, openCharge }) {
 }
 
 export default function HistoryScreen({ navigation }) {
+  const desktopLayout = useResponsive().isDesktop;
   const { session } = useAuth();
   const admin = session.role === 'ADMIN';
   const homeRoute = admin ? 'Admin' : 'Home';
@@ -109,25 +111,10 @@ export default function HistoryScreen({ navigation }) {
   return (
     <SafeAreaView edges={['top', 'left', 'right', 'bottom']} style={styles.safeArea}>
       <StatusBar backgroundColor={colors.background} barStyle="dark-content" />
-      <View style={styles.header}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Voltar"
-          onPress={goBack}
-          style={styles.backButton}
-        >
-          <StandardBackIcon />
-        </Pressable>
-        <Text style={styles.headerTitle}>Histórico</Text>
-        <ProfileButton
-          onPress={() => navigation.navigate('Profile', { homeRoute })}
-          size={32}
-          iconSize={16}
-        />
-      </View>
+      <ScreenHeader title="Histórico" onBack={goBack} onProfile={() => navigation.navigate('Profile', { homeRoute })} />
 
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[styles.scrollContent, desktopLayout && { width: '100%', maxWidth: 1440, paddingHorizontal: 32, paddingBottom: 40 }]}
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.intro}>

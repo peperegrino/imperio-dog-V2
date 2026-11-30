@@ -1,4 +1,5 @@
-import StandardBackIcon from '../../components/StandardBackIcon';
+import ScreenHeader from '../../components/ScreenHeader';
+import useResponsive from '../../hooks/useResponsive';
 import { useRef, useState } from 'react';
 import {
   Image,
@@ -177,6 +178,7 @@ function FormField({ field, value, onChangeText, error, inputRef, onSubmitEditin
 }
 
 export default function CustomersScreen({ navigation, route }) {
+  const desktopLayout = useResponsive().isDesktop;
   const homeRoute = route.params?.homeRoute || 'Admin';
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
@@ -245,35 +247,16 @@ export default function CustomersScreen({ navigation, route }) {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={[styles.safeArea, desktopLayout && { width: '100%', maxWidth: '100%', alignSelf: 'stretch' }]}>
       <StatusBar barStyle="dark-content" backgroundColor={colors.background} />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.keyboardAvoiding}
       >
-        <View style={styles.header}>
-          <Pressable
-            accessibilityLabel="Voltar"
-            accessibilityRole="button"
-            onPress={confirmLeave}
-            style={styles.headerButton}
-            hitSlop={8}
-          >
-            <StandardBackIcon />
-          </Pressable>
-          <Text style={styles.headerTitle}>Painel Admin</Text>
-          <Pressable
-            accessibilityLabel="Abrir perfil"
-            accessibilityRole="button"
-            onPress={() => navigation.navigate('Profile', { homeRoute })}
-            style={styles.headerButton}
-          >
-            <ScreenIcon name="profile" size={20} color={colors.textMuted} />
-          </Pressable>
-        </View>
+        <ScreenHeader title="Cadastro de cliente" onBack={confirmLeave} onProfile={() => navigation.navigate('Profile', { homeRoute })} />
 
         <ScrollView
-          contentContainerStyle={styles.scrollContent}
+          contentContainerStyle={[styles.scrollContent, desktopLayout && { width: '100%', maxWidth: 1440, alignSelf: 'center', paddingHorizontal: 32, paddingBottom: 40 }]}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >

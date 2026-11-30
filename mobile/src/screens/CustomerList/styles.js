@@ -1,3 +1,4 @@
+import textStyles from '../../theme/textStyles';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -5,19 +6,16 @@ export const styles = StyleSheet.create({
     gap: 6,
   },
   title: {
-    color: '#332522',
-    fontSize: 20,
-    fontWeight: '700',
+    ...textStyles.pageTitle,
+    color: '#332522'
   },
   description: {
-    color: '#694B42',
-    fontSize: 14,
-    lineHeight: 20,
+    ...textStyles.body,
+    color: '#694B42'
   },
   count: {
-    color: '#722F37',
-    fontSize: 15,
-    fontWeight: '700',
+    ...textStyles.cardTitle,
+    color: '#722F37'
   },
   customerButton: {
     alignItems: 'center',
@@ -29,18 +27,16 @@ export const styles = StyleSheet.create({
     gap: 4,
   },
   customerName: {
-    color: '#332522',
-    fontSize: 16,
-    fontWeight: '700',
+    ...textStyles.cardTitle,
+    color: '#332522'
   },
   customerEmail: {
-    color: '#694B42',
-    fontSize: 13,
+    ...textStyles.body,
+    color: '#694B42'
   },
   expandLabel: {
-    color: '#722F37',
-    fontSize: 13,
-    fontWeight: '600',
+    ...textStyles.label,
+    color: '#722F37'
   },
   details: {
     borderTopColor: '#E8DED2',
@@ -50,16 +46,15 @@ export const styles = StyleSheet.create({
     paddingTop: 12,
   },
   detail: {
-    color: '#694B42',
-    fontSize: 13,
+    ...textStyles.body,
+    color: '#694B42'
   },
   detailsLink: {
     alignSelf: 'flex-start',
     paddingVertical: 6,
   },
   detailsLinkText: {
-    color: '#722F37',
-    fontSize: 13,
-    fontWeight: '700',
+    ...textStyles.button,
+    color: '#722F37'
   },
 });

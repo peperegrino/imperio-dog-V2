@@ -1,3 +1,4 @@
+import textStyles from '../../theme/textStyles';
 import { StyleSheet } from 'react-native';
 
 import { colors } from '../../theme/colors';
@@ -12,14 +13,16 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   header: {
-    minHeight: 58,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 18,
-    backgroundColor: colors.surface,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#EEE8E1',
+    height: undefined,
+    minHeight: 80,
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    backgroundColor: '#FFFFFF',
+    borderBottomWidth: 1,
+    borderBottomColor: '#E8DED5',
   },
   headerBack: {
     width: 36,
@@ -28,9 +31,14 @@ export const styles = StyleSheet.create({
   },
   backMark: { color: colors.primary, fontSize: 24, lineHeight: 36 },
   headerTitle: {
-    color: colors.textMuted,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 15,
+    color: '#722F37',
+    fontSize: 18,
+    lineHeight: 26,
+    fontFamily: 'PlusJakartaSans_600SemiBold',
+    textAlign: 'left',
+    flex: 1,
+    minWidth: 0,
+    marginLeft: 16,
   },
   headerSide: {
     width: 36,
@@ -47,24 +55,19 @@ export const styles = StyleSheet.create({
     marginBottom: 18,
   },
   eyebrow: {
+    ...textStyles.label,
     color: colors.brown,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 10,
-    letterSpacing: 1,
+    letterSpacing: 1
   },
   title: {
+    ...textStyles.pageTitle,
     marginTop: 5,
-    color: colors.textMuted,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 23,
-    lineHeight: 31,
+    color: colors.textMuted
   },
   description: {
+    ...textStyles.body,
     marginTop: 5,
-    color: colors.textGray,
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 12,
-    lineHeight: 19,
+    color: colors.textGray
   },
   formCard: {
     padding: 17,
@@ -93,43 +96,38 @@ export const styles = StyleSheet.create({
     borderRadius: 11,
   },
   sectionMarkText: {
-    color: colors.brown,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 10,
+    ...textStyles.label,
+    color: colors.brown
   },
   sectionTitle: {
-    color: colors.textMuted,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 13,
+    ...textStyles.sectionTitle,
+    color: colors.textMuted
   },
   sectionSubtitle: {
+    ...textStyles.cardTitle,
     marginTop: 2,
-    color: colors.textGray,
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 10,
+    color: colors.textGray
   },
   field: {
     marginBottom: 13,
   },
   fieldLabel: {
+    ...textStyles.label,
     marginBottom: 6,
-    color: colors.textMuted,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 11,
+    color: colors.textMuted
   },
   required: {
     color: colors.primary,
   },
   input: {
+    ...textStyles.body,
     minHeight: 46,
     paddingHorizontal: 12,
     color: colors.textMuted,
     backgroundColor: '#FCFBF9',
     borderWidth: 1,
     borderColor: '#E9E1D8',
-    borderRadius: 11,
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 12,
+    borderRadius: 11
   },
   inputError: {
     borderColor: colors.primary,
@@ -139,10 +137,9 @@ export const styles = StyleSheet.create({
     paddingTop: 12,
   },
   errorText: {
+    ...textStyles.caption,
     marginTop: 4,
-    color: colors.primary,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 10,
+    color: colors.primary
   },
   choiceRow: {
     flexDirection: 'row',
@@ -163,9 +160,8 @@ export const styles = StyleSheet.create({
     borderColor: colors.brown,
   },
   choiceText: {
-    color: colors.textGray,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 11,
+    ...textStyles.caption,
+    color: colors.textGray
   },
   choiceTextSelected: {
     color: colors.primary,
@@ -178,12 +174,10 @@ export const styles = StyleSheet.create({
     backgroundColor: '#EEE8E1',
   },
   fieldHint: {
+    ...textStyles.caption,
     marginTop: -7,
     marginBottom: 13,
-    color: colors.textGray,
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 10,
-    lineHeight: 15,
+    color: colors.textGray
   },
   apiNotice: {
     marginTop: 14,
@@ -194,16 +188,13 @@ export const styles = StyleSheet.create({
     borderRadius: 13,
   },
   apiNoticeTitle: {
-    color: colors.textMuted,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 11,
+    ...textStyles.cardTitle,
+    color: colors.textMuted
   },
   apiNoticeText: {
+    ...textStyles.caption,
     marginTop: 4,
-    color: colors.textGray,
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 10,
-    lineHeight: 16,
+    color: colors.textGray
   },
   submitButton: {
     minHeight: 48,
@@ -214,19 +205,16 @@ export const styles = StyleSheet.create({
     borderRadius: 13,
   },
   submitButtonText: {
-    color: colors.white,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 13,
+    ...textStyles.button,
+    color: colors.white
   },
   submissionMessage: {
+    ...textStyles.caption,
     marginTop: 10,
     padding: 12,
     color: colors.brown,
     backgroundColor: '#FBF6EF',
-    borderRadius: 11,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 11,
-    lineHeight: 17,
+    borderRadius: 11
   },
   cancelButton: {
     minHeight: 44,
@@ -235,9 +223,8 @@ export const styles = StyleSheet.create({
     marginTop: 5,
   },
   cancelButtonText: {
-    color: colors.textGray,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 12,
+    ...textStyles.button,
+    color: colors.textGray
   },
   pressed: {
     opacity: 0.85,

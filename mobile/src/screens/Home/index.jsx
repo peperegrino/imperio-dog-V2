@@ -1,3 +1,5 @@
+import ScreenHeader from '../../components/ScreenHeader';
+import useResponsive from '../../hooks/useResponsive';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -11,7 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { SvgXml } from 'react-native-svg';
 
-import AppNavigation, { ProfileButton } from '../../components/AppNavigation';
+import AppNavigation from '../../components/AppNavigation';
 import SideMenu from '../../components/SideMenu';
 import { useAuth } from '../../contexts/AuthContext';
 import { api } from '../../services/api';
@@ -113,6 +115,7 @@ function ChargeCard({ charge, onOpenCharges }) {
 
 export default function HomeScreen({ navigation }) {
   const { signOut } = useAuth();
+  const { isDesktop, isTablet } = useResponsive();
   const [activeFilter, setActiveFilter] = useState('all');
   const [profile, setProfile] = useState(null);
   const [pets, setPets] = useState([]);
@@ -199,7 +202,7 @@ export default function HomeScreen({ navigation }) {
   async function sair() {
     try {
 
-      await signOut();
+      await signOut();
     } catch (error) {
       showAlert('Não foi possível sair', error.message || 'Tente novamente.');
     }
@@ -208,40 +211,23 @@ export default function HomeScreen({ navigation }) {
   return (
     <SafeAreaView edges={['left', 'right', 'top', 'bottom']} style={styles.safeArea}>
       <StatusBar backgroundColor="#FFFFFF" barStyle="dark-content" />
-      <View style={styles.header}>
-        <SideMenu navigation={navigation} currentRoute="Home" onLogout={sair} buttonStyle={styles.bellButton} />
-        <Text style={styles.headerTitle}>Painel do Tutor</Text>
-        <View style={styles.headerActions}>
-          <Pressable
-            accessibilityLabel={
-              hasPendingCharges
-              ? `${openChargesForTutor.length} cobranças em aberto`
-                : 'Notificações'
-            }
-            accessibilityRole="button"
-            onPress={() => openCharges()}
-            style={styles.bellButton}
-          >
-            <Icon xml={bellXml} size={18} />
-            {hasPendingCharges ? <View style={styles.notificationDot} /> : null}
-          </Pressable>
-          <ProfileButton
-            onPress={() => navigation.navigate('Profile', { homeRoute: 'Home' })}
-            size={30}
-            iconSize={15}
-          />
-          <Pressable
-            accessibilityRole="button"
-            onPress={sair}
-            style={styles.logoutButton}
-          >
-            <Text style={styles.logoutLabel}>Sair</Text>
-          </Pressable>
-        </View>
-      </View>
+      <ScreenHeader
+    title="Painel do Tutor"
+    leading={!isDesktop && <SideMenu navigation={navigation} currentRoute="Home" onLogout={sair} buttonStyle={styles.bellButton} />}
+    onProfile={() => navigation.navigate('Profile', { homeRoute: 'Home' })}
+    actions={<>
+      <Pressable accessibilityRole="button" accessibilityLabel="Notificações" onPress={() => openCharges()} style={styles.bellButton}>
+        <Icon xml={bellXml} size={18} />
+        {hasPendingCharges ? <View style={styles.notificationDot} /> : null}
+      </Pressable>
+      <Pressable accessibilityRole="button" onPress={sair} style={styles.logoutButton}>
+        <Text style={styles.logoutLabel}>Sair</Text>
+      </Pressable>
+    </>}
+  />
 
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[styles.scrollContent, (isDesktop || isTablet) && { maxWidth: 1200, width: "100%", paddingHorizontal: 28 }]}
         showsVerticalScrollIndicator={false}
       >
         {loading ? (
@@ -439,7 +425,7 @@ export default function HomeScreen({ navigation }) {
         )}
       </ScrollView>
 
-      <AppNavigation activeRoute="Home" navigation={navigation} />
+      {!isDesktop && <AppNavigation activeRoute="Home" navigation={navigation} />}
     </SafeAreaView>
   );
 }

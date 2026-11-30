@@ -1,10 +1,11 @@
-import StandardBackIcon from '../../components/StandardBackIcon';
+import ScreenHeader from '../../components/ScreenHeader';
+import useResponsive from '../../hooks/useResponsive';
 import { useState } from 'react';
 import { api } from '../../services/api';
 import { Pressable, ScrollView, StatusBar, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import AppNavigation, { ProfileButton } from '../../components/AppNavigation';
+import AppNavigation from '../../components/AppNavigation';
 import { useAuth } from '../../contexts/AuthContext';
 import { Card, Message, ResourceState, date, useResource } from '../../components/ConnectedUI';
 import ProfilePhoto from '../../components/ProfilePhoto';
@@ -12,6 +13,7 @@ import { colors } from '../../theme/colors';
 import { styles } from './styles';
 
 export default function PetsScreen({ navigation }) {
+  const desktopLayout = useResponsive().isDesktop;
   const { session } = useAuth();
   const admin = session.role === 'ADMIN';
   const homeRoute = admin ? 'Admin' : 'Home';
@@ -53,25 +55,10 @@ const removePet = async () => {
   return (
     <SafeAreaView edges={['top', 'left', 'right', 'bottom']} style={styles.safeArea}>
       <StatusBar backgroundColor={colors.background} barStyle="dark-content" />
-      <View style={styles.header}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Voltar"
-          onPress={goBack}
-          style={styles.backButton}
-        >
-          <StandardBackIcon />
-        </Pressable>
-        <Text style={styles.headerTitle}>{admin ? 'Pets' : 'Meus Pets'}</Text>
-        <ProfileButton
-          onPress={() => navigation.navigate('Profile', { homeRoute })}
-          size={32}
-          iconSize={16}
-        />
-      </View>
+      <ScreenHeader title={admin ? 'Pets' : 'Meus Pets'} onBack={goBack} onProfile={() => navigation.navigate('Profile', { homeRoute })} />
 
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[styles.scrollContent, desktopLayout && { width: '100%', maxWidth: 1440, paddingHorizontal: 32, paddingBottom: 40 }]}
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.intro}>
@@ -83,8 +70,10 @@ const removePet = async () => {
         </View>
 
         <ResourceState resource={resource} />
+        <View style={desktopLayout ? { flexDirection: 'row', flexWrap: 'wrap', gap: 20 } : undefined}>
         {resource.data?.map((pet) => (
-          <Card key={pet.id}>
+          <View key={pet.id} style={desktopLayout ? { width: '48%', flexGrow: 1, maxWidth: '49%' } : undefined}>
+          <Card>
             <ProfilePhoto
               path={`/account/pets/${pet.id}/photo`}
               label={`Foto de ${pet.name}`}
@@ -164,7 +153,9 @@ const removePet = async () => {
   </View>
 )}
           </Card>
+          </View>
         ))}
+        </View>
         <View style={[styles.emptyCard, { marginTop: 24 }]}>
           <View style={styles.pawBadge}>
             <Text style={styles.paw}>✦</Text>

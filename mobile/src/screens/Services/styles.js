@@ -1,3 +1,4 @@
+import textStyles from '../../theme/textStyles';
 import { StyleSheet } from 'react-native';
 
 import { colors } from '../../theme/colors';
@@ -34,11 +35,15 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   headerTitle: {
-    flex: 1,
-    color: '#332522',
-    fontSize: 19,
-    fontFamily: typography.fontFamily.semibold,
     letterSpacing: -0.55,
+    color: '#722F37',
+    fontSize: 18,
+    lineHeight: 26,
+    fontFamily: 'PlusJakartaSans_600SemiBold',
+    textAlign: 'left',
+    flex: 1,
+    minWidth: 0,
+    marginLeft: 16,
   },
   headerActions: {
     flexDirection: 'row',
@@ -104,31 +109,24 @@ export const styles = StyleSheet.create({
     backgroundColor: '#FFF0E3',
   },
   heroPillText: {
+    ...textStyles.label,
     color: '#80562F',
-    fontSize: 11,
-    fontFamily: typography.fontFamily.bold,
-    letterSpacing: 0.2,
+    letterSpacing: 0.2
   },
   managementYear: {
+    ...textStyles.body,
     color: '#817674',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 12,
-    lineHeight: 17,
-    textAlign: 'right',
+    textAlign: 'right'
   },
   heroTitle: {
+    ...textStyles.pageTitle,
     color: '#1A1C1C',
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 27,
     letterSpacing: -1.05,
-    lineHeight: 34,
-    marginBottom: 6,
+    marginBottom: 6
   },
   heroDescription: {
-    color: '#554947',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 13,
-    lineHeight: 21,
+    ...textStyles.body,
+    color: '#554947'
   },
   heroDivider: {
     height: 1,
@@ -142,11 +140,10 @@ export const styles = StyleSheet.create({
   },
   summaryItem: { minWidth: 75 },
   summaryLabel: {
+    ...textStyles.label,
     color: '#928583',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 10,
     letterSpacing: 0.25,
-    marginBottom: 6,
+    marginBottom: 6
   },
   summaryValue: {
     minHeight: 24,
@@ -155,15 +152,12 @@ export const styles = StyleSheet.create({
     gap: 6,
   },
   summaryNumber: {
-    color: '#1C2020',
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 20,
-    lineHeight: 24,
+    ...textStyles.sectionTitle,
+    color: '#1C2020'
   },
   flexibleText: {
-    color: '#302A29',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 12,
+    ...textStyles.body,
+    color: '#302A29'
   },
   actionRow: {
     flexDirection: 'row',
@@ -187,9 +181,8 @@ export const styles = StyleSheet.create({
   },
   activeDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#2D5A43' },
   activeServicesText: {
-    color: '#2D5A43',
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 12,
+    ...textStyles.button,
+    color: '#2D5A43'
   },
   addButton: {
     minHeight: 36,
@@ -202,9 +195,8 @@ export const styles = StyleSheet.create({
     backgroundColor: wine,
   },
   addButtonText: {
-    color: colors.white,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 13,
+    ...textStyles.button,
+    color: colors.white
   },
   searchBox: {
     minHeight: 45,
@@ -224,12 +216,11 @@ export const styles = StyleSheet.create({
     elevation: 1,
   },
   searchInput: {
+    ...textStyles.body,
     flex: 1,
     minWidth: 0,
     paddingVertical: 8,
-    color: '#403635',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 12,
+    color: '#403635'
   },
   filterList: {
     flexDirection: 'row',
@@ -246,9 +237,8 @@ export const styles = StyleSheet.create({
   },
   filterChipSelected: { backgroundColor: wine },
   filterText: {
-    color: '#5B5351',
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 13,
+    ...textStyles.label,
+    color: '#5B5351'
   },
   filterTextSelected: { color: colors.white },
   servicesList: { gap: 21, marginTop: 25 },
@@ -288,13 +278,11 @@ export const styles = StyleSheet.create({
     elevation: 1,
   },
   serviceName: {
+    ...textStyles.cardTitle,
     flex: 1,
     flexShrink: 1,
     color: '#1D2020',
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 19,
-    lineHeight: 25,
-    letterSpacing: -0.5,
+    letterSpacing: -0.5
   },
   editButton: {
     width: 31,
@@ -313,11 +301,9 @@ export const styles = StyleSheet.create({
     elevation: 1,
   },
   serviceDescription: {
+    ...textStyles.body,
     color: muted,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 13,
-    lineHeight: 21,
-    marginBottom: 14,
+    marginBottom: 14
   },
   ruleTag: {
     alignSelf: 'flex-start',
@@ -334,10 +320,8 @@ export const styles = StyleSheet.create({
     marginBottom: 14,
   },
   ruleText: {
-    color: brown,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 11,
-    lineHeight: 16,
+    ...textStyles.caption,
+    color: brown
   },
   rateGrid: {
     flexDirection: 'row',
@@ -356,10 +340,9 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F8F7F6',
   },
   rateLabel: {
+    ...textStyles.label,
     color: '#625957',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 12,
-    marginBottom: 5,
+    marginBottom: 5
   },
   currencyLine: {
     flexDirection: 'row',
@@ -369,21 +352,18 @@ export const styles = StyleSheet.create({
     gap: 3,
   },
   currencyPrefix: {
-    color: brown,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 11,
+    ...textStyles.label,
+    color: brown
   },
   amount: {
+    ...textStyles.amount,
     color: wine,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 19,
-    letterSpacing: -0.45,
+    letterSpacing: -0.45
   },
   unit: {
+    ...textStyles.caption,
     color: '#514744',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 11,
-    marginLeft: 1,
+    marginLeft: 1
   },
   rateRows: { gap: 11 },
   rateRow: {
@@ -401,23 +381,18 @@ export const styles = StyleSheet.create({
   },
   rateCopy: { flex: 1, minWidth: 0, paddingRight: 3 },
   rateName: {
-    color: '#242525',
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 13,
-    lineHeight: 18,
+    ...textStyles.button,
+    color: '#242525'
   },
   rateDetail: {
-    color: '#625957',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 11,
-    lineHeight: 15,
+    ...textStyles.caption,
+    color: '#625957'
   },
   emptyState: {
+    ...textStyles.body,
     color: muted,
     textAlign: 'center',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 14,
-    paddingVertical: 35,
+    paddingVertical: 35
   },
   noticeCard: {
     flexDirection: 'row',
@@ -434,17 +409,13 @@ export const styles = StyleSheet.create({
   noticeIcon: { paddingTop: 1 },
   noticeCopy: { flex: 1, minWidth: 0 },
   noticeTitle: {
+    ...textStyles.cardTitle,
     color: '#80562F',
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 13,
-    lineHeight: 19,
-    marginBottom: 5,
+    marginBottom: 5
   },
   noticeText: {
-    color: '#655856',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 12,
-    lineHeight: 19,
+    ...textStyles.body,
+    color: '#655856'
   },
   saveButton: {
     minHeight: 52,
@@ -463,9 +434,8 @@ export const styles = StyleSheet.create({
     elevation: 3,
   },
   saveButtonText: {
-    color: colors.white,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 14,
+    ...textStyles.button,
+    color: colors.white
   },
   syncRow: {
     flexDirection: 'row',
@@ -475,17 +445,14 @@ export const styles = StyleSheet.create({
     marginTop: 9,
   },
   syncText: {
-    color: '#827876',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 11,
+    ...textStyles.caption,
+    color: '#827876'
   },
   savedMessage: {
+    ...textStyles.body,
     color: '#2D5A43',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 12,
-    lineHeight: 18,
     textAlign: 'center',
-    marginTop: 10,
+    marginTop: 10
   },
   modalBackdrop: {
     flex: 1,
@@ -507,10 +474,9 @@ export const styles = StyleSheet.create({
     marginBottom: 18,
   },
   modalTitle: {
+    ...textStyles.sectionTitle,
     flex: 1,
-    color: '#1D2020',
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 20,
+    color: '#1D2020'
   },
   modalClose: {
     width: 36,
@@ -521,12 +487,12 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F6F3F1',
   },
   fieldLabel: {
+    ...textStyles.label,
     color: '#514744',
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 12,
-    marginBottom: 7,
+    marginBottom: 7
   },
   formInput: {
+    ...textStyles.body,
     minHeight: 45,
     borderWidth: 1,
     borderColor: border,
@@ -534,10 +500,8 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 10,
     color: '#322C2B',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 14,
     marginBottom: 15,
-    backgroundColor: '#FDFBFA',
+    backgroundColor: '#FDFBFA'
   },
   descriptionInput: { minHeight: 90 },
   formCategories: {
@@ -553,7 +517,10 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F2F0EF',
   },
   formCategorySelected: { backgroundColor: wine },
-  formCategoryText: { color: muted, fontFamily: typography.fontFamily.medium, fontSize: 11 },
+  formCategoryText: {
+    ...textStyles.caption,
+    color: muted
+  },
   formCategoryTextSelected: { color: colors.white },
   editRates: { gap: 2 },
   editRateRow: {
@@ -583,7 +550,10 @@ export const styles = StyleSheet.create({
     marginBottom: 15,
     backgroundColor: '#FBF9F8',
   },
-  addRateText: { color: wine, fontFamily: typography.fontFamily.semibold, fontSize: 12 },
+  addRateText: {
+    ...textStyles.button,
+    color: wine
+  },
   modalSaveButton: {
     minHeight: 46,
     borderRadius: 12,
@@ -591,13 +561,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: wine,
   },
-  modalSaveText: { color: colors.white, fontFamily: typography.fontFamily.semibold, fontSize: 14 },
+  modalSaveText: {
+    ...textStyles.button,
+    color: colors.white
+  },
   modalDisclaimer: {
+    ...textStyles.caption,
     color: '#827876',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 11,
-    lineHeight: 16,
     textAlign: 'center',
-    marginTop: 9,
+    marginTop: 9
   },
 });

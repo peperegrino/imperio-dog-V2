@@ -1,4 +1,5 @@
-import StandardBackIcon from '../../components/StandardBackIcon';
+import ScreenHeader from '../../components/ScreenHeader';
+import useResponsive from '../../hooks/useResponsive';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StatusBar, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -39,6 +40,7 @@ function StatusBadge({ charge }) {
 }
 
 export default function CustomerChargesScreen({ navigation }) {
+  const desktopLayout = useResponsive().isDesktop;
   const resource = useResource('/admin/charges');
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('ALL');
@@ -60,17 +62,11 @@ export default function CustomerChargesScreen({ navigation }) {
   }
 
   return (
-    <SafeAreaView edges={['top', 'left', 'right', 'bottom']} style={styles.safeArea}>
+    <SafeAreaView edges={['top', 'left', 'right', 'bottom']} style={[styles.safeArea, desktopLayout && { maxWidth: '100%', alignSelf: 'stretch' }]}>
       <StatusBar backgroundColor={colors.background} barStyle="dark-content" />
-      <View style={styles.header}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Voltar" onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Admin')} style={styles.backButton}>
-          <StandardBackIcon />
-        </Pressable>
-        <Text style={styles.headerTitle}>Faturas</Text>
-        <View style={styles.headerSpacer} />
-      </View>
+      <ScreenHeader title="Faturas" onBack={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Admin')} onProfile={() => navigation.navigate('Profile', { homeRoute: 'Admin' })} />
 
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[styles.content, desktopLayout && { width: '100%', maxWidth: 1440, paddingHorizontal: 32, paddingBottom: 40 }]} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <View style={styles.heading}>
           <Text style={styles.eyebrow}>GESTÃO FINANCEIRA</Text>
           <Text style={styles.title}>Cobranças de clientes</Text>

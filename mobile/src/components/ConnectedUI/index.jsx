@@ -1,3 +1,5 @@
+import ScreenHeader from '../ScreenHeader';
+import useResponsive from '../../hooks/useResponsive';
 import { useCallback, useState } from "react";
 import { useFocusEffect } from "@react-navigation/native";
 import {
@@ -136,27 +138,19 @@ export function Choose({ label, items, value, onChange }) {
   );
 }
 export function Page({ title, navigation, children, presentation }) {
+  const { isDesktop } = useResponsive();
   const { session } = useAuth();
   const homeRoute = session?.role === "ADMIN" ? "Admin" : "Home";
   return (
-    <SafeAreaView style={[s.page, presentation?.screen]}>
-      <View style={[s.header, presentation?.header]}>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() =>
-            navigation.canGoBack()
-              ? navigation.goBack()
-              : navigation.navigate(session ? homeRoute : 'Login')
-          }
-        >
-          <Text style={s.label}>‹ Voltar</Text>
-        </Pressable>
-        <Text style={[s.title, presentation?.headerTitle]}>{title}</Text>
-        {session && <Pressable accessibilityRole="button" onPress={() => navigation.navigate("Profile", { homeRoute })}><Text style={s.label}>Perfil</Text></Pressable>}
-      </View>
+    <SafeAreaView style={[s.page, presentation?.screen, isDesktop && { maxWidth: '100%', backgroundColor: '#FAF8F5' }]}>
+      <ScreenHeader
+    title={title}
+    onBack={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate(session ? homeRoute : 'Login')}
+    onProfile={session ? () => navigation.navigate('Profile', { homeRoute }) : undefined}
+  />
       <ScrollView
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[s.content, presentation?.content]}
+        contentContainerStyle={[s.content, presentation?.content, isDesktop && { width: '100%', maxWidth: 1440, alignSelf: 'center', padding: 32, paddingBottom: 40 }]}
       >
         {children}
       </ScrollView>

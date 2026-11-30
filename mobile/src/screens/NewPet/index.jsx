@@ -1,4 +1,4 @@
-import StandardBackIcon from '../../components/StandardBackIcon';
+import ScreenHeader from '../../components/ScreenHeader';
 import { useState } from 'react';
 import {
   KeyboardAvoidingView,
@@ -293,20 +293,7 @@ if (editing) {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.keyboardAvoiding}
       >
-        <View style={styles.header}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Voltar"
-            onPress={cancel}
-            style={styles.headerBack}
-          >
-            <StandardBackIcon />
-          </Pressable>
-          <Text style={styles.headerTitle}>
-  {editing ? 'Editar Pet' : 'Novo Pet'}
-</Text>
-          <View style={styles.headerSide} />
-        </View>
+        <ScreenHeader title={editing ? 'Editar Pet' : 'Novo Pet'} onBack={cancel} />
 
         <ScrollView
           contentContainerStyle={styles.scrollContent}

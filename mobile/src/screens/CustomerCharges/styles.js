@@ -1,42 +1,95 @@
+import textStyles from '../../theme/textStyles';
 import { StyleSheet } from 'react-native';
 import { colors } from '../../theme/colors';
 import { typography } from '../../theme/typography';
 
 export const styles = StyleSheet.create({
   safeArea: { flex: 1, alignSelf: 'center', width: '100%', maxWidth: 390, backgroundColor: '#FAF8F5' },
-  header: { minHeight: 58, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 18, backgroundColor: '#FFFFFF', borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#EEE8E1' },
+  header: {
+    flexDirection: 'row', alignItems: 'center',
+    height: undefined,
+    minHeight: 80,
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    backgroundColor: '#FFFFFF',
+    borderBottomWidth: 1,
+    borderBottomColor: '#E8DED5',
+  },
   backButton: { width: 40, height: 40, justifyContent: 'center' },
   backMark: { color: colors.primary, fontSize: 24, lineHeight: 36 },
-  headerTitle: { flex: 1, color: '#332522', fontFamily: typography.fontFamily.semibold, fontSize: 16, textAlign: 'center' },
+  headerTitle: {
+    color: '#722F37',
+    fontSize: 18,
+    lineHeight: 26,
+    fontFamily: 'PlusJakartaSans_600SemiBold',
+    textAlign: 'left',
+    flex: 1,
+    minWidth: 0,
+    marginLeft: 16,
+  },
   headerSpacer: { width: 40 },
   content: { width: '100%', maxWidth: 390, alignSelf: 'center', paddingHorizontal: 20, paddingTop: 22, paddingBottom: 130 },
   heading: { marginBottom: 18 },
-  eyebrow: { color: '#B58C63', fontFamily: typography.fontFamily.bold, fontSize: 10, letterSpacing: 1 },
-  title: { marginTop: 6, color: '#332522', fontFamily: typography.fontFamily.bold, fontSize: 23, lineHeight: 30 },
-  subtitle: { marginTop: 4, color: '#776C67', fontFamily: typography.fontFamily.regular, fontSize: 12, lineHeight: 18 },
+  eyebrow: {
+    ...textStyles.label,
+    color: '#B58C63',
+    letterSpacing: 1
+  },
+  title: {
+    ...textStyles.pageTitle,
+    marginTop: 6,
+    color: '#332522'
+  },
+  subtitle: {
+    ...textStyles.cardTitle,
+    marginTop: 4,
+    color: '#776C67'
+  },
   summary: { flexDirection: 'row', paddingVertical: 15, backgroundColor: '#FFFFFF', borderRadius: 16, borderWidth: 1, borderColor: '#F0ECE7', marginBottom: 15 },
   summaryItem: { flex: 1, alignItems: 'center' },
-  summaryValue: { color: '#722F37', fontFamily: typography.fontFamily.bold, fontSize: 20, lineHeight: 26 },
+  summaryValue: {
+    ...textStyles.metric,
+    color: '#722F37'
+  },
   summary_default: { color: '#722F37' },
   summary_pending: { color: '#A66D25' },
   summary_paid: { color: '#2D6A4F' },
   summary_overdue: { color: '#A12A35' },
-  summaryLabel: { marginTop: 3, color: '#776C67', fontFamily: typography.fontFamily.medium, fontSize: 9 },
+  summaryLabel: {
+    ...textStyles.label,
+    marginTop: 3,
+    color: '#776C67'
+  },
   searchBox: { minHeight: 48, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 13, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E8DED2', borderRadius: 12 },
   searchIcon: { marginRight: 9, color: '#8A817D', fontSize: 21 },
-  searchInput: { flex: 1, paddingVertical: 10, color: '#332522', fontFamily: typography.fontFamily.regular, fontSize: 12 },
+  searchInput: {
+    ...textStyles.body,
+    flex: 1,
+    paddingVertical: 10,
+    color: '#332522'
+  },
   filters: { columnGap: 8, paddingVertical: 15 },
   filterChip: { minHeight: 32, justifyContent: 'center', paddingHorizontal: 13, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E8DED2', borderRadius: 18 },
   filterChipSelected: { backgroundColor: '#722F37', borderColor: '#722F37' },
-  filterText: { color: '#594E4A', fontFamily: typography.fontFamily.medium, fontSize: 10 },
+  filterText: {
+    ...textStyles.label,
+    color: '#594E4A'
+  },
   filterTextSelected: { color: '#FFFFFF', fontFamily: typography.fontFamily.semibold },
   chargeCard: { marginBottom: 12, padding: 15, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#F0ECE7', borderRadius: 16, shadowColor: '#32251E', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.04, shadowRadius: 5, elevation: 1 },
   cardHeader: { flexDirection: 'row', alignItems: 'center' },
   customerBadge: { width: 42, height: 42, alignItems: 'center', justifyContent: 'center', backgroundColor: '#F7EDE3', borderRadius: 21 },
   customerInitial: { color: '#722F37', fontFamily: typography.fontFamily.bold, fontSize: 16 },
   customerInfo: { flex: 1, minWidth: 0, marginHorizontal: 10 },
-  customerName: { color: '#332522', fontFamily: typography.fontFamily.semibold, fontSize: 12 },
-  chargeRef: { marginTop: 3, color: '#817873', fontFamily: typography.fontFamily.regular, fontSize: 10 },
+  customerName: {
+    ...textStyles.cardTitle,
+    color: '#332522'
+  },
+  chargeRef: {
+    ...textStyles.caption,
+    marginTop: 3,
+    color: '#817873'
+  },
   statusPill: { paddingHorizontal: 8, paddingVertical: 5, borderRadius: 14 },
   status_pending: { backgroundColor: '#FAF2E6' },
   status_progress: { backgroundColor: '#F1EEFA' },
@@ -44,7 +97,9 @@ export const styles = StyleSheet.create({
   status_overdue: { backgroundColor: '#FAECEC' },
   status_cancelled: { backgroundColor: '#F1F0EF' },
   status_neutral: { backgroundColor: '#F1F0EF' },
-  statusText: { fontFamily: typography.fontFamily.semibold, fontSize: 9 },
+  statusText: {
+    ...textStyles.label
+  },
   statusText_pending: { color: '#8A6237' },
   statusText_progress: { color: '#63518A' },
   statusText_paid: { color: '#2D6A4F' },
@@ -53,16 +108,49 @@ export const styles = StyleSheet.create({
   statusText_neutral: { color: '#776C67' },
   divider: { height: StyleSheet.hairlineWidth, marginVertical: 12, backgroundColor: '#EEE8E1' },
   infoRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 },
-  caption: { color: '#817873', fontFamily: typography.fontFamily.regular, fontSize: 10 },
-  infoValue: { maxWidth: '70%', color: '#443936', fontFamily: typography.fontFamily.medium, fontSize: 10, textAlign: 'right' },
+  caption: {
+    ...textStyles.caption,
+    color: '#817873'
+  },
+  infoValue: {
+    ...textStyles.caption,
+    maxWidth: '70%',
+    color: '#443936',
+    textAlign: 'right'
+  },
   cardFooter: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', marginTop: 4 },
-  dateValue: { marginTop: 3, color: '#443936', fontFamily: typography.fontFamily.medium, fontSize: 11 },
-  amount: { color: '#722F37', fontFamily: typography.fontFamily.bold, fontSize: 16 },
-  cardAction: { alignSelf: 'flex-end', marginTop: 12, color: '#722F37', fontFamily: typography.fontFamily.semibold, fontSize: 10 },
+  dateValue: {
+    ...textStyles.caption,
+    marginTop: 3,
+    color: '#443936'
+  },
+  amount: {
+    ...textStyles.amount,
+    color: '#722F37'
+  },
+  cardAction: {
+    ...textStyles.button,
+    alignSelf: 'flex-end',
+    marginTop: 12,
+    color: '#722F37'
+  },
   emptyState: { alignItems: 'center', marginTop: 6, padding: 24, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#F0ECE7', borderRadius: 16 },
   emptyIcon: { color: '#B58C63', fontSize: 30 },
-  emptyTitle: { marginTop: 8, color: '#332522', fontFamily: typography.fontFamily.semibold, fontSize: 14, textAlign: 'center' },
-  emptyDescription: { marginTop: 5, color: '#776C67', fontFamily: typography.fontFamily.regular, fontSize: 11, lineHeight: 17, textAlign: 'center' },
+  emptyTitle: {
+    ...textStyles.cardTitle,
+    marginTop: 8,
+    color: '#332522',
+    textAlign: 'center'
+  },
+  emptyDescription: {
+    ...textStyles.body,
+    marginTop: 5,
+    color: '#776C67',
+    textAlign: 'center'
+  },
   primaryButton: { minHeight: 48, alignItems: 'center', justifyContent: 'center', marginTop: 8, backgroundColor: '#722F37', borderRadius: 14 },
-  primaryButtonText: { color: '#FFFFFF', fontFamily: typography.fontFamily.semibold, fontSize: 12 },
+  primaryButtonText: {
+    ...textStyles.button,
+    color: '#FFFFFF'
+  },
 });

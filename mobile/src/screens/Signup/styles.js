@@ -1,3 +1,4 @@
+import textStyles from '../../theme/textStyles';
 import { StyleSheet } from 'react-native';
 
 import { colors } from '../../theme/colors';
@@ -35,18 +36,14 @@ export const styles = StyleSheet.create({
     borderRadius: 6,
   },
   title: {
-    color: colors.primary,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 20,
-    lineHeight: 28,
+    ...textStyles.pageTitle,
+    color: colors.primary
   },
   description: {
+    ...textStyles.body,
     marginTop: 8,
     marginBottom: 12,
-    color: colors.textMuted,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 13,
-    lineHeight: 20,
+    color: colors.textMuted
   },
   field: {
     marginTop: 12,
@@ -57,18 +54,16 @@ export const styles = StyleSheet.create({
     columnGap: 10,
   },
   sectionTitle: {
+    ...textStyles.sectionTitle,
     marginTop: 24,
     marginBottom: 4,
-    color: colors.primary,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 13,
+    color: colors.primary
   },
 
   pickerLabel: {
+    ...textStyles.label,
     color: colors.primary,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 14,
-    marginBottom: 8,
+    marginBottom: 8
   },
   pickerField: {
     height: 50,
@@ -81,15 +76,14 @@ export const styles = StyleSheet.create({
     gap: 4,
   },
   pickerValue: {
+    ...textStyles.button,
     flex: 1,
-    color: colors.textDark,
-    fontSize: 13,
-    fontFamily: typography.fontFamily.semibold,
+    color: colors.textDark
   },
   pickerError: {
+    ...textStyles.body,
     color: '#A63D40',
-    fontSize: 12,
-    marginTop: 6,
+    marginTop: 6
   },
   modalOverlay: {
     flex: 1,
@@ -121,9 +115,8 @@ export const styles = StyleSheet.create({
     marginBottom: 12,
   },
   modalTitle: {
-    color: colors.primary,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 18,
+    ...textStyles.sectionTitle,
+    color: colors.primary
   },
   ufChip: {
     paddingHorizontal: 14,
@@ -153,18 +146,17 @@ export const styles = StyleSheet.create({
     borderColor: '#722F37',
   },
   searchInput: {
+    ...textStyles.body,
     flex: 1,
     minWidth: 0,
     height: 48,
-    color: colors.textDark,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 14,
+    color: colors.textDark
   },
   resultsCount: {
+    ...textStyles.body,
     color: colors.textMuted,
-    fontSize: 12,
     marginVertical: 14,
-    textAlign: 'center',
+    textAlign: 'center'
   },
   optionRow: {
     flexDirection: 'row',
@@ -176,11 +168,10 @@ export const styles = StyleSheet.create({
     borderBottomColor: '#E8DED5',
   },
   optionText: {
+    ...textStyles.body,
     flex: 1,
     color: colors.textDark,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 14,
-    marginRight: 12,
+    marginRight: 12
   },
   radio: {
     width: 20,
@@ -203,8 +194,7 @@ export const styles = StyleSheet.create({
     marginTop: spacing.sm,
   },
   cancelLabel: {
-    color: colors.primary,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 13,
+    ...textStyles.label,
+    color: colors.primary
   },
 });

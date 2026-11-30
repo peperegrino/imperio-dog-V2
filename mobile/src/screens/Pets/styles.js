@@ -1,3 +1,4 @@
+import textStyles from '../../theme/textStyles';
 import { StyleSheet } from 'react-native';
 
 import { colors } from '../../theme/colors';
@@ -9,14 +10,16 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   header: {
-    minHeight: 58,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 18,
-    backgroundColor: colors.surface,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#EEE8E1',
+    height: undefined,
+    minHeight: 80,
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    backgroundColor: '#FFFFFF',
+    borderBottomWidth: 1,
+    borderBottomColor: '#E8DED5',
   },
   backButton: {
     width: 36,
@@ -25,11 +28,14 @@ export const styles = StyleSheet.create({
   },
   backMark: { color: colors.primary, fontSize: 24, lineHeight: 36 },
   headerTitle: {
+    color: '#722F37',
+    fontSize: 18,
+    lineHeight: 26,
+    fontFamily: 'PlusJakartaSans_600SemiBold',
+    textAlign: 'left',
     flex: 1,
-    color: colors.textMuted,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 15,
-    textAlign: 'center',
+    minWidth: 0,
+    marginLeft: 16,
   },
   scrollContent: {
     width: '100%',
@@ -43,24 +49,19 @@ export const styles = StyleSheet.create({
     marginBottom: 18,
   },
   eyebrow: {
+    ...textStyles.label,
     color: colors.brown,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 10,
-    letterSpacing: 1,
+    letterSpacing: 1
   },
   title: {
+    ...textStyles.pageTitle,
     marginTop: 5,
-    color: colors.textMuted,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 22,
-    lineHeight: 30,
+    color: colors.textMuted
   },
   description: {
+    ...textStyles.body,
     marginTop: 5,
-    color: colors.textGray,
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 13,
-    lineHeight: 20,
+    color: colors.textGray
   },
   emptyCard: {
     alignItems: 'center',
@@ -80,22 +81,19 @@ export const styles = StyleSheet.create({
     borderRadius: 29,
   },
   paw: {
-    color: colors.brown,
-    fontSize: 28,
+    ...textStyles.pageTitle,
+    color: colors.brown
   },
   emptyTitle: {
+    ...textStyles.cardTitle,
     marginTop: 16,
-    color: colors.textMuted,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 16,
+    color: colors.textMuted
   },
   emptyDescription: {
+    ...textStyles.body,
     marginTop: 8,
     color: colors.textGray,
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 12,
-    lineHeight: 19,
-    textAlign: 'center',
+    textAlign: 'center'
   },
   addButton: {
     minHeight: 46,
@@ -108,9 +106,8 @@ export const styles = StyleSheet.create({
     borderRadius: 13,
   },
   addButtonText: {
-    color: colors.white,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 13,
+    ...textStyles.button,
+    color: colors.white
   },
   pressed: {
     opacity: 0.85,

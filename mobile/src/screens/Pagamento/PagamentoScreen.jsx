@@ -1,4 +1,4 @@
-import StandardBackIcon from '../../components/StandardBackIcon';
+import ScreenHeader from '../../components/ScreenHeader';
 /**
  * Tela "Pagamento" — Império Dog Resort
  * Figma: node-id 86:1490 (frame de 390px de largura)
@@ -37,7 +37,7 @@ import {
   receiptXml,
   warningXml,
 } from './svgIcons';
-import AppNavigation, { ProfileButton } from '../../components/AppNavigation';
+import AppNavigation from '../../components/AppNavigation';
 
 /* ------------------------------------------------------------------ */
 /* Dados da tela (troque por dados reais da API)                       */
@@ -293,21 +293,7 @@ export default function PagamentoScreen({
         />
         <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.headerBg }]} />
 
-        <View style={styles.headerRow}>
-          <View style={styles.headerLeft}>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Voltar"
-              onPress={onBack}
-              style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
-            >
-              <StandardBackIcon />
-            </Pressable>
-            <Text style={styles.headerTitle}>Pagamento</Text>
-          </View>
-
-          <ProfileButton onPress={onProfilePress} size={32} iconSize={16} />
-        </View>
+        <ScreenHeader title="Pagamento" onBack={onBack} onProfile={onProfilePress} />
       </View>
       <AppNavigation
         activeRoute="Charges"

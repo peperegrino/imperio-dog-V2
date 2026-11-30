@@ -1,3 +1,4 @@
+import useResponsive from '../../hooks/useResponsive';
 import { Pressable, Text, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
@@ -7,7 +8,7 @@ import {
   chargesIconXml,
   historyIconXml,
   homeIconXml,
-  profileHeaderIconXml,
+
   profileIconXml,
 } from './icons';
 import { styles } from './styles';
@@ -21,37 +22,15 @@ const items = [
   { key: 'Profile', label: 'Perfil', icon: profileIconXml, size: [20, 20] },
 ];
 
-export function ProfileButton({
-  onPress,
-  size = 32,
-  iconSize = 16,
-  backgroundColor = colors.primary,
-}) {
-  return (
-    <Pressable
-      accessibilityLabel="Abrir perfil"
-      accessibilityRole="button"
-      onPress={onPress}
-      style={[
-        styles.profileButton,
-        { width: size, height: size, borderRadius: size / 2 },
-        { backgroundColor },
-      ]}
-    >
-      <SvgXml
-        height={iconSize}
-        width={iconSize}
-        xml={profileHeaderIconXml}
-      />
-    </Pressable>
-  );
-}
+export { HeaderProfileButton as ProfileButton } from "../ScreenHeader";
 
 export default function AppNavigation({
   navigation,
   activeRoute,
   homeRoute = 'Home',
 }) {
+  const { isDesktop } = useResponsive();
+  if (isDesktop) return null;
   return (
     <View style={styles.blur}>
       <View style={styles.container}>

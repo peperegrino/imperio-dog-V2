@@ -1,9 +1,10 @@
+import ScreenHeader from '../../components/ScreenHeader';
 import { useState } from 'react';
 import { Pressable, ScrollView, StatusBar, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SvgXml } from 'react-native-svg';
 
-import AppNavigation, { ProfileButton } from '../../components/AppNavigation';
+import AppNavigation from '../../components/AppNavigation';
 import Button from '../../components/Button';
 import { date, money, ResourceState, useResource } from '../../components/ConnectedUI';
 import InvoiceCard from '../../components/InvoiceCard';
@@ -42,30 +43,12 @@ function Header({ navigation, homeRoute }) {
   };
 
   return (
-    <View style={styles.header}>
-      <View style={styles.headerLeading}>
-        <Pressable
-          accessibilityLabel="Voltar"
-          accessibilityRole="button"
-          hitSlop={8}
-          onPress={goBack}
-          style={styles.backButton}
-        >
-          <SvgXml height={22} width={22} xml={backIconXml} />
-        </Pressable>
-        <Text style={styles.headerTitle}>Cobrança</Text>
-      </View>
-      <View style={styles.headerActions}>
-        <View accessibilityLabel="Notificações" accessible style={styles.notificationButton}>
-          <SvgXml height={19} width={15} xml={bellXml} />
-        </View>
-        <ProfileButton
-          onPress={() => navigation.navigate('Profile', { homeRoute })}
-          size={34}
-          iconSize={16}
-        />
-      </View>
-    </View>
+    <ScreenHeader
+    title="Cobrança"
+    onBack={goBack}
+    onProfile={() => navigation.navigate('Profile', { homeRoute })}
+    actions={<View accessibilityLabel="Notificações" accessible style={styles.notificationButton}><SvgXml height={19} width={15} xml={bellXml} /></View>}
+  />
   );
 }
 

@@ -1,3 +1,4 @@
+import textStyles from '../../theme/textStyles';
 import { StyleSheet } from 'react-native';
 
 import { colors } from '../../theme/colors';
@@ -47,11 +48,9 @@ export const styles = StyleSheet.create({
     marginTop: spacing.lg,
   },
   rememberLabel: {
+    ...textStyles.label,
     marginLeft: spacing.md,
-    color: colors.textGray,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 12,
-    lineHeight: 18,
+    color: colors.textGray
   },
   optionsSpacer: {
     flex: 1,
@@ -61,10 +60,8 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   forgotPassword: {
-    color: colors.primary,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 12,
-    lineHeight: 18,
+    ...textStyles.button,
+    color: colors.primary
   },
   signupRow: {
     flexDirection: 'row',
@@ -74,16 +71,12 @@ export const styles = StyleSheet.create({
     paddingVertical: spacing.xl,
   },
   signupCopy: {
-    color: colors.textMuted,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 13,
-    lineHeight: 19.5,
+    ...textStyles.body,
+    color: colors.textMuted
   },
   signupLink: {
-    color: colors.primary,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 13,
-    lineHeight: 19.5,
+    ...textStyles.body,
+    color: colors.primary
   },
   submitButton: {
     marginTop: spacing.button,

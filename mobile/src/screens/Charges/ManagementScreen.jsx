@@ -1,3 +1,4 @@
+import ScreenHeader from '../../components/ScreenHeader';
 import { showAlert } from '../../utils/alert';
 import { useMemo, useState } from 'react';
 import {
@@ -15,7 +16,7 @@ import { SvgXml } from 'react-native-svg';
 
 import Button from '../../components/Button';
 import ServiceItemCard from '../../components/ServiceItemCard';
-import AppNavigation, { ProfileButton } from '../../components/AppNavigation';
+import AppNavigation from '../../components/AppNavigation';
 import { colors } from '../../theme/colors';
 import { initialDueDate, initialServices, client, pet } from './managementData';
 import { bellXml } from '../Home/svgIcons';
@@ -101,46 +102,15 @@ function SectionTitle({ icon, title, trailing }) {
 function ManagementHeader({ navigation }) {
   return (
     <BlurView intensity={18} tint="light" style={styles.headerBlur}>
-      <View style={styles.header}>
-        <Pressable
-          accessibilityLabel="Voltar"
-          accessibilityRole="button"
-          onPress={() =>
-            navigation.canGoBack()
-              ? navigation.goBack()
-              : navigation.navigate('Admin')
-          }
-          style={styles.headerSideButton}
-        >
-          <Text style={styles.backArrow}>‹</Text>
-        </Pressable>
-        <Text style={styles.headerTitle}>Cobrança</Text>
-        <View style={styles.headerActions}>
-          <Pressable
-            accessibilityLabel="Notificações"
-            accessibilityRole="button"
-            onPress={() =>
-              showAlert('Notificações', 'Você não tem notificações novas.')
-            }
-            style={styles.notificationButton}
-          >
-            <Icon
-              color="#332522"
-              size={18}
-              xml={bellXml}
-            />
-            <View style={styles.notificationDot} />
-          </Pressable>
-          <ProfileButton
-            backgroundColor="#561922"
-            onPress={() =>
-              navigation.navigate('Profile', { homeRoute: 'Admin' })
-            }
-            size={32}
-            iconSize={12}
-          />
-        </View>
-      </View>
+      <ScreenHeader
+    title="Cobrança"
+    onBack={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Admin')}
+    onProfile={() => navigation.navigate('Profile', { homeRoute: 'Admin' })}
+    actions={<Pressable accessibilityLabel="Notificações" accessibilityRole="button" onPress={() => showAlert('Notificações', 'Você não tem notificações novas.')} style={styles.notificationButton}>
+      <Icon color="#332522" size={18} xml={bellXml} />
+      <View style={styles.notificationDot} />
+    </Pressable>}
+  />
     </BlurView>
   );
 }

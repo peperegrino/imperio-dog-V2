@@ -1,3 +1,4 @@
+import textStyles from '../../theme/textStyles';
 import { StyleSheet } from 'react-native';
 
 import { colors } from '../../theme/colors';
@@ -20,13 +21,17 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   header: {
-    height: 64,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-start',
     marginHorizontal: -20,
-    paddingHorizontal: 28,
-    backgroundColor: colors.surface,
+    height: undefined,
+    minHeight: 80,
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    backgroundColor: '#FFFFFF',
+    borderBottomWidth: 1,
+    borderBottomColor: '#E8DED5',
   },
   headerIconButton: {
     width: 18,
@@ -35,11 +40,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   headerTitle: {
-    marginLeft: 30,
-    color: colors.textDark,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 17,
-    lineHeight: 24,
+    color: '#722F37',
+    fontSize: 18,
+    lineHeight: 26,
+    fontFamily: 'PlusJakartaSans_600SemiBold',
+    textAlign: 'left',
+    flex: 1,
+    minWidth: 0,
+    marginLeft: 16,
   },
   profileButton: {
     width: 32,
@@ -70,17 +78,13 @@ export const styles = StyleSheet.create({
     minWidth: 0,
   },
   brandEyebrow: {
-    color: colors.brown,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 11,
-    lineHeight: 16,
+    ...textStyles.label,
+    color: colors.brown
   },
   greetingTitle: {
+    ...textStyles.pageTitle,
     marginTop: 4,
-    color: colors.textDark,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 24,
-    lineHeight: 31,
+    color: colors.textDark
   },
   clientButton: {
     minHeight: 42,
@@ -99,10 +103,8 @@ export const styles = StyleSheet.create({
     elevation: 3,
   },
   clientButtonText: {
-    color: colors.white,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 14,
-    lineHeight: 20,
+    ...textStyles.button,
+    color: colors.white
   },
   financialCard: {
     height: 156,
@@ -124,17 +126,13 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   financialLabel: {
-    color: '#B58C63',
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 12,
-    lineHeight: 17,
+    ...textStyles.label,
+    color: '#B58C63'
   },
   financialAmount: {
+    ...textStyles.hero,
     marginTop: 10,
-    color: colors.white,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 36,
-    lineHeight: 43,
+    color: colors.white
   },
   financialChange: {
     flexDirection: 'row',
@@ -142,11 +140,9 @@ export const styles = StyleSheet.create({
     marginTop: 2,
   },
   financialChangeText: {
+    ...textStyles.button,
     marginLeft: 6,
-    color: '#F0D9A6',
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 12,
-    lineHeight: 17,
+    color: '#F0D9A6'
   },
   financialDecoration: {
     position: 'absolute',
@@ -164,16 +160,12 @@ export const styles = StyleSheet.create({
     marginBottom: 13,
   },
   sectionTitle: {
-    color: colors.textDark,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 16,
-    lineHeight: 22,
+    ...textStyles.sectionTitle,
+    color: colors.textDark
   },
   sectionAction: {
-    color: colors.primary,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 11,
-    lineHeight: 17,
+    ...textStyles.label,
+    color: colors.primary
   },
   sectionActionRow: {
     flexDirection: 'row',
@@ -207,29 +199,23 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   summaryLabel: {
+    ...textStyles.label,
     color: '#B58C63',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 13,
-    lineHeight: 18,
-    textTransform: 'uppercase',
+    textTransform: 'uppercase'
   },
   summaryValue: {
+    ...textStyles.metric,
     marginTop: 7,
-    color: colors.textDark,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 21,
-    lineHeight: 27,
+    color: colors.textDark
   },
   summaryValue_green: { color: colors.primary },
   summaryValue_gold: { color: colors.textDark },
   summaryValue_red: { color: colors.primary },
   summaryValue_brown: { color: colors.textDark },
   summaryDetail: {
+    ...textStyles.body,
     marginTop: 3,
-    color: colors.textMuted,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 12,
-    lineHeight: 17,
+    color: colors.textMuted
   },
   summaryDetail_green: { color: '#2D5A43' },
   summaryDetail_gold: { color: '#8A6237' },
@@ -247,10 +233,8 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
   },
   loadingText: {
-    color: colors.textDark,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 14,
-    lineHeight: 20,
+    ...textStyles.body,
+    color: colors.textDark
   },
   errorState: {
     marginTop: 18,
@@ -261,10 +245,8 @@ export const styles = StyleSheet.create({
     borderRadius: 14,
   },
   errorText: {
-    color: colors.primary,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 13,
-    lineHeight: 18,
+    ...textStyles.body,
+    color: colors.primary
   },
   stateButton: {
     marginTop: 14,
@@ -275,10 +257,8 @@ export const styles = StyleSheet.create({
     borderRadius: 10,
   },
   stateButtonText: {
-    color: colors.white,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 12,
-    lineHeight: 18,
+    ...textStyles.button,
+    color: colors.white
   },
   emptyStateCard: {
     padding: 18,
@@ -288,17 +268,13 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
   },
   emptyStateTitle: {
-    color: colors.textDark,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 15,
-    lineHeight: 22,
+    ...textStyles.cardTitle,
+    color: colors.textDark
   },
   emptyStateText: {
+    ...textStyles.body,
     marginTop: 6,
-    color: colors.textMuted,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 12,
-    lineHeight: 17,
+    color: colors.textMuted
   },
   quickActions: {
     flexDirection: 'row',
@@ -331,13 +307,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   quickActionLabel: {
+    ...textStyles.label,
     marginTop: 0,
     color: colors.textDark,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 14,
-    lineHeight: 19,
     flexShrink: 1,
-    textAlign: 'center',
+    textAlign: 'center'
   },
   quickActionPrimaryLabel: {
     color: colors.white,
@@ -356,10 +330,8 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   goalPercent: {
-    color: '#78343B',
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 14,
-    lineHeight: 20,
+    ...textStyles.button,
+    color: '#78343B'
   },
   progressTrack: {
     height: 12,
@@ -382,21 +354,16 @@ export const styles = StyleSheet.create({
     marginTop: 25,
   },
   goalCurrent: {
-    color: colors.textDark,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 12,
-    lineHeight: 18,
+    ...textStyles.button,
+    color: colors.textDark
   },
   goalOf: {
-    color: colors.textDark,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 10,
+    ...textStyles.caption,
+    color: colors.textDark
   },
   goalTarget: {
-    color: colors.textGray,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 10,
-    lineHeight: 16,
+    ...textStyles.caption,
+    color: colors.textGray
   },
   recentList: {
     rowGap: 11,
@@ -428,34 +395,26 @@ export const styles = StyleSheet.create({
     paddingRight: 5,
   },
   customerName: {
-    color: colors.textDark,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 14,
-    lineHeight: 19,
+    ...textStyles.cardTitle,
+    color: colors.textDark
   },
   serviceName: {
+    ...textStyles.cardTitle,
     marginTop: 1,
-    color: colors.textMuted,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 12,
-    lineHeight: 17,
+    color: colors.textMuted
   },
   chargeDate: {
+    ...textStyles.caption,
     marginTop: 2,
-    color: colors.textGray,
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 11,
-    lineHeight: 16,
+    color: colors.textGray
   },
   recentChargeAmount: {
     width: 99,
     alignItems: 'flex-end',
   },
   amountText: {
-    color: colors.textDark,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 14,
-    lineHeight: 19,
+    ...textStyles.amount,
+    color: colors.textDark
   },
   statusBadge: {
     minHeight: 27,
@@ -467,9 +426,7 @@ export const styles = StyleSheet.create({
     borderRadius: 14,
   },
   statusText: {
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 10,
-    lineHeight: 14,
+    ...textStyles.label
   },
   statusBadge_gold: { backgroundColor: '#FAF5EE', borderColor: '#EAD9C4' },
   statusBadge_green: { backgroundColor: '#F2F7F4', borderColor: '#D0E1D6' },
@@ -500,11 +457,9 @@ export const styles = StyleSheet.create({
     elevation: 3,
   },
   primaryActionText: {
+    ...textStyles.button,
     marginLeft: 8,
-    color: colors.white,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 14,
-    lineHeight: 20,
+    color: colors.white
   },
   bottomNavigation: {
     width: '100%',

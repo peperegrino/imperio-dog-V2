@@ -1,3 +1,4 @@
+import textStyles from '../../theme/textStyles';
 import { StyleSheet } from 'react-native';
 
 import { colors } from '../../theme/colors';
@@ -27,13 +28,18 @@ export const styles = StyleSheet.create({
     backgroundColor: 'rgba(250,248,245,0.9)',
   },
   header: {
-    height: 64,
-    paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    
+    
+    height: undefined,
+    minHeight: 80,
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(237,213,208,0.4)',
+    borderBottomColor: '#E8DED5',
   },
   headerSideButton: {
     width: 44,
@@ -41,21 +47,26 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   backArrow: {
-    color: '#332522',
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 34,
-    lineHeight: 40,
+    ...textStyles.hero,
+    color: '#332522'
   },
   headerTitle: {
     position: 'absolute',
     left: 80,
     right: 80,
-    color: '#332522',
-    fontFamily: typography.fontFamily.bold,
+    
+    
+    
+    
+    letterSpacing: -0.45,
+    color: '#722F37',
     fontSize: 18,
     lineHeight: 26,
-    letterSpacing: -0.45,
-    textAlign: 'center',
+    fontFamily: 'PlusJakartaSans_600SemiBold',
+    textAlign: 'left',
+    flex: 1,
+    minWidth: 0,
+    marginLeft: 16,
   },
   headerActions: {
     flexDirection: 'row',
@@ -83,17 +94,13 @@ export const styles = StyleSheet.create({
     gap: 5,
   },
   pageTitle: {
+    ...textStyles.pageTitle,
     color: '#332522',
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 24,
-    lineHeight: 30,
-    letterSpacing: -0.6,
+    letterSpacing: -0.6
   },
   pageSubtitle: {
-    color: '#737373',
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 12,
-    lineHeight: 19.5,
+    ...textStyles.cardTitle,
+    color: '#737373'
   },
   section: {
     gap: 12,
@@ -111,17 +118,13 @@ export const styles = StyleSheet.create({
     gap: 7,
   },
   sectionTitle: {
+    ...textStyles.sectionTitle,
     color: '#404040',
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 12,
-    letterSpacing: 0.6,
-    lineHeight: 16,
+    letterSpacing: 0.6
   },
   registrationStatus: {
-    color: '#A3A3A3',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 11,
-    lineHeight: 16,
+    ...textStyles.caption,
+    color: '#A3A3A3'
   },
   customerCard: {
     padding: 16,
@@ -167,10 +170,8 @@ export const styles = StyleSheet.create({
     gap: 5,
   },
   customerName: {
-    color: '#262626',
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 13,
-    lineHeight: 19,
+    ...textStyles.cardTitle,
+    color: '#262626'
   },
   activeBadge: {
     paddingHorizontal: 6,
@@ -179,16 +180,12 @@ export const styles = StyleSheet.create({
     backgroundColor: '#ECFDF5',
   },
   activeBadgeText: {
-    color: '#059669',
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 10,
-    lineHeight: 14,
+    ...textStyles.label,
+    color: '#059669'
   },
   customerCpf: {
-    color: '#737373',
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 11,
-    lineHeight: 16,
+    ...textStyles.caption,
+    color: '#737373'
   },
   outlineButton: {
     minWidth: 56,
@@ -202,9 +199,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.white,
   },
   outlineButtonText: {
-    color: colors.primary,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 12,
+    ...textStyles.button,
+    color: colors.primary
   },
   divider: {
     height: 1,
@@ -232,7 +228,7 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
   },
   petEmoji: {
-    fontSize: 25,
+    ...textStyles.pageTitle
   },
   petDetails: {
     flex: 1,
@@ -240,10 +236,8 @@ export const styles = StyleSheet.create({
     gap: 4,
   },
   petName: {
-    color: '#262626',
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 14,
-    lineHeight: 19,
+    ...textStyles.cardTitle,
+    color: '#262626'
   },
   breedChip: {
     alignSelf: 'flex-start',
@@ -255,10 +249,8 @@ export const styles = StyleSheet.create({
     backgroundColor: '#FAF5EE',
   },
   breedChipText: {
-    color: '#8A6237',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 9,
-    lineHeight: 12,
+    ...textStyles.label,
+    color: '#8A6237'
   },
   petMetaRow: {
     flexDirection: 'row',
@@ -267,18 +259,16 @@ export const styles = StyleSheet.create({
     columnGap: 4,
   },
   petMeta: {
-    color: '#737373',
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 10,
+    ...textStyles.caption,
+    color: '#737373'
   },
   petSeparator: {
-    color: '#D4D4D4',
-    fontSize: 11,
+    ...textStyles.caption,
+    color: '#D4D4D4'
   },
   petSuite: {
-    color: colors.primary,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 10,
+    ...textStyles.label,
+    color: colors.primary
   },
   swapButton: {
     minWidth: 40,
@@ -289,10 +279,9 @@ export const styles = StyleSheet.create({
     gap: 3,
   },
   swapButtonText: {
+    ...textStyles.button,
     color: colors.primary,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 9,
-    textAlign: 'center',
+    textAlign: 'center'
   },
   serviceSectionHeader: {
     flexDirection: 'row',
@@ -305,10 +294,8 @@ export const styles = StyleSheet.create({
     gap: 3,
   },
   sectionSubtitle: {
-    color: '#A3A3A3',
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 11,
-    lineHeight: 16,
+    ...textStyles.cardTitle,
+    color: '#A3A3A3'
   },
   addButton: {
     minHeight: 40,
@@ -321,9 +308,8 @@ export const styles = StyleSheet.create({
     backgroundColor: 'rgba(114,47,55,0.10)',
   },
   addButtonText: {
-    color: colors.primary,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 12,
+    ...textStyles.button,
+    color: colors.primary
   },
   serviceList: {
     gap: 14,
@@ -337,10 +323,9 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.white,
   },
   emptyServicesText: {
+    ...textStyles.body,
     color: '#737373',
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 12,
-    textAlign: 'center',
+    textAlign: 'center'
   },
   whiteCard: {
     padding: 18,
@@ -367,9 +352,8 @@ export const styles = StyleSheet.create({
     backgroundColor: '#FAF5EE',
   },
   beigeChipText: {
-    color: '#8A6237',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 10,
+    ...textStyles.label,
+    color: '#8A6237'
   },
   datePanel: {
     padding: 13,
@@ -386,16 +370,13 @@ export const styles = StyleSheet.create({
     gap: 6,
   },
   fieldLabel: {
+    ...textStyles.label,
     color: '#737373',
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 10,
-    letterSpacing: 0.5,
-    lineHeight: 14,
+    letterSpacing: 0.5
   },
   dateHint: {
-    color: '#A3A3A3',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 10,
+    ...textStyles.caption,
+    color: '#A3A3A3'
   },
   dateButton: {
     height: 52,
@@ -417,17 +398,15 @@ export const styles = StyleSheet.create({
     backgroundColor: '#FAFAFA',
   },
   dateValue: {
+    ...textStyles.cardTitle,
     flex: 1,
     color: '#262626',
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 15,
-    letterSpacing: -0.375,
+    letterSpacing: -0.375
   },
   quickDeadlineLabel: {
+    ...textStyles.label,
     color: '#A3A3A3',
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 10,
-    letterSpacing: 0.4,
+    letterSpacing: 0.4
   },
   quickDeadlineRow: {
     flexDirection: 'row',
@@ -448,20 +427,17 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.primary,
   },
   quickDeadlineText: {
-    color: '#404040',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 12,
+    ...textStyles.body,
+    color: '#404040'
   },
   quickDeadlineTextActive: {
     color: colors.white,
     fontFamily: typography.fontFamily.semibold,
   },
   dueDateHelp: {
+    ...textStyles.caption,
     marginTop: -7,
-    color: '#A3A3A3',
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 11,
-    lineHeight: 17,
+    color: '#A3A3A3'
   },
   itemCountPill: {
     paddingHorizontal: 9,
@@ -470,9 +446,8 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
   },
   itemCountText: {
-    color: '#525252',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 11,
+    ...textStyles.caption,
+    color: '#525252'
   },
   summaryLines: {
     gap: 10,
@@ -484,18 +459,14 @@ export const styles = StyleSheet.create({
     gap: 10,
   },
   summaryLabel: {
+    ...textStyles.label,
     flex: 1,
-    color: '#737373',
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 12,
-    lineHeight: 17,
+    color: '#737373'
   },
   summaryValue: {
+    ...textStyles.metric,
     color: '#262626',
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 12,
-    lineHeight: 17,
-    textAlign: 'right',
+    textAlign: 'right'
   },
   totalRow: {
     flexDirection: 'row',
@@ -508,24 +479,20 @@ export const styles = StyleSheet.create({
     gap: 4,
   },
   totalLabel: {
+    ...textStyles.label,
     color: '#737373',
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 12,
-    letterSpacing: 0.45,
+    letterSpacing: 0.45
   },
   totalHint: {
-    color: '#A3A3A3',
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 10,
-    lineHeight: 15,
+    ...textStyles.caption,
+    color: '#A3A3A3'
   },
   totalAmount: {
+    ...textStyles.amount,
     flexShrink: 1,
     color: colors.primary,
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 29,
     letterSpacing: -0.75,
-    textAlign: 'right',
+    textAlign: 'right'
   },
   finalActions: {
     gap: 14,
@@ -537,10 +504,9 @@ export const styles = StyleSheet.create({
     gap: 6,
   },
   reviewNoteText: {
+    ...textStyles.caption,
     color: '#A3A3A3',
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 11,
-    textAlign: 'center',
+    textAlign: 'center'
   },
   securityNote: {
     flexDirection: 'row',
@@ -555,9 +521,8 @@ export const styles = StyleSheet.create({
     backgroundColor: '#9A9A9A',
   },
   securityText: {
-    color: '#9A9A9A',
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 10,
+    ...textStyles.label,
+    color: '#9A9A9A'
   },
   bottomSpace: {
     height: 90,
@@ -578,30 +543,25 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.white,
   },
   modalTitle: {
-    color: '#332522',
-    fontFamily: typography.fontFamily.bold,
-    fontSize: 18,
+    ...textStyles.sectionTitle,
+    color: '#332522'
   },
   modalSubtitle: {
-    color: '#737373',
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 12,
-    lineHeight: 18,
+    ...textStyles.cardTitle,
+    color: '#737373'
   },
   dateInput: {
+    ...textStyles.cardTitle,
     height: 48,
     paddingHorizontal: 12,
     borderWidth: 1,
     borderColor: '#E5E5E5',
     borderRadius: 12,
-    color: '#262626',
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 15,
+    color: '#262626'
   },
   dateError: {
-    color: '#B42318',
-    fontFamily: typography.fontFamily.medium,
-    fontSize: 11,
+    ...textStyles.caption,
+    color: '#B42318'
   },
   modalActions: {
     marginTop: 4,
@@ -616,9 +576,8 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   modalCancelText: {
-    color: '#525252',
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 12,
+    ...textStyles.button,
+    color: '#525252'
   },
   modalSaveButton: {
     minHeight: 40,
@@ -629,8 +588,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.primary,
   },
   modalSaveText: {
-    color: colors.white,
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 12,
+    ...textStyles.button,
+    color: colors.white
   },
 });

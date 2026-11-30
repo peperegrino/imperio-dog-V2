@@ -1,3 +1,4 @@
+import textStyles from '../../theme/textStyles';
 import { StyleSheet } from 'react-native';
 
 import { colors } from '../../theme/colors';
@@ -50,9 +51,7 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
   },
   filterLabel: {
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 13,
-    lineHeight: 16,
+    ...textStyles.label
   },
   activeChipLabel: {
     color: colors.white,
@@ -61,14 +60,16 @@ export const styles = StyleSheet.create({
     color: colors.textMuted,
   },
   header: {
-    height: 64,
-    paddingHorizontal: 20,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: colors.background,
-    borderBottomColor: '#EEE5DE',
+    height: undefined,
+    minHeight: 80,
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,
+    borderBottomColor: '#E8DED5',
   },
   headerLeading: {
     flexDirection: 'row',
@@ -83,10 +84,14 @@ export const styles = StyleSheet.create({
     borderRadius: 19,
   },
   headerTitle: {
-    color: '#4A1F25',
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 17,
-    lineHeight: 24,
+    color: '#722F37',
+    fontSize: 18,
+    lineHeight: 26,
+    fontFamily: 'PlusJakartaSans_600SemiBold',
+    textAlign: 'left',
+    flex: 1,
+    minWidth: 0,
+    marginLeft: 16,
   },
   headerActions: {
     flexDirection: 'row',
@@ -124,38 +129,30 @@ export const styles = StyleSheet.create({
     gap: 10,
   },
   emptyTitle: {
+    ...textStyles.cardTitle,
     color: '#332522',
-    fontFamily: typography.fontFamily.semibold,
-    fontSize: 21,
     letterSpacing: -0.35,
-    lineHeight: 29,
-    textAlign: 'center',
+    textAlign: 'center'
   },
   emptyDescription: {
+    ...textStyles.body,
     color: '#534343',
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 14,
-    lineHeight: 22,
-    textAlign: 'center',
+    textAlign: 'center'
   },
   emptyHint: {
+    ...textStyles.body,
     marginTop: 2,
     color: '#786A63',
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 13,
-    lineHeight: 20,
-    textAlign: 'center',
+    textAlign: 'center'
   },
   buttonWrap: {
     width: '100%',
     maxWidth: 300,
   },
   noFilteredInvoices: {
+    ...textStyles.body,
     paddingVertical: 28,
     color: colors.textMuted,
-    fontFamily: typography.fontFamily.regular,
-    fontSize: 14,
-    lineHeight: 22,
-    textAlign: 'center',
+    textAlign: 'center'
   },
 });
