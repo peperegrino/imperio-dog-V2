@@ -1,10 +1,12 @@
 import { createResponsiveStyles } from '../../theme/textStyles';
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 import { colors } from '../../theme/colors';
 import { typography } from '../../theme/typography';
 
-export const useStyles = createResponsiveStyles((textStyles) => ({
+const wrapLongText = Platform.select({ web: { overflowWrap: 'anywhere' }, default: {} });
+
+export const useStyles = createResponsiveStyles((textStyles, isDesktop) => ({
   safeArea: { flex: 1, width: '100%', maxWidth: 480, alignSelf: 'center', backgroundColor: colors.background },
   header: {
     flexDirection: 'row',
@@ -69,6 +71,7 @@ export const useStyles = createResponsiveStyles((textStyles) => ({
   contactValue: {
     flexShrink: 1,
     ...textStyles.caption,
+    ...wrapLongText,
     color: '#5E514E'
   },
   section: { marginBottom: 19 },
@@ -77,9 +80,11 @@ export const useStyles = createResponsiveStyles((textStyles) => ({
   sectionTitle: {
     ...textStyles.sectionTitle,
     flex: 1,
+    minWidth: 0,
     color: colors.primary,
     letterSpacing: 0.2
   },
+  personalDataTitle: isDesktop ? { textTransform: 'uppercase' } : textStyles.cardTitle,
   petCard: { minHeight: 88, marginBottom: 14, paddingHorizontal: 16, paddingVertical: 11, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: '#EFDFDA', borderRadius: 15, backgroundColor: colors.surface, shadowColor: '#6E453B', shadowOpacity: 0.035, shadowRadius: 2, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
   pressed: { opacity: 0.78 },
   petIconBox: { width: 48, height: 48, marginRight: 12, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#EED8C4', borderRadius: 12, backgroundColor: '#FCF8F2' },
@@ -105,19 +110,21 @@ export const useStyles = createResponsiveStyles((textStyles) => ({
   detailsCard: { paddingHorizontal: 17, paddingVertical: 7, borderWidth: 1, borderColor: '#EFDFDA', borderRadius: 15, backgroundColor: colors.surface },
   profileField: { minHeight: 55, paddingVertical: 8, flexDirection: 'row', alignItems: 'center', borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#F1E8E4' },
   profileFieldLast: { borderBottomWidth: 0 },
-  profileFieldText: { flex: 1, paddingRight: 8 },
+  profileFieldText: { flex: 1, minWidth: 0, paddingRight: 8 },
   fieldLabel: {
     ...textStyles.label,
     color: '#B58C63'
   },
   fieldValue: {
     ...textStyles.body,
+    ...wrapLongText,
     minHeight: 24,
     marginTop: 1,
     color: '#332522'
   },
   fieldInput: {
     ...textStyles.body,
+    width: '100%',
     minHeight: 24,
     marginTop: 1,
     padding: 0,

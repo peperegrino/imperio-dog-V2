@@ -77,12 +77,12 @@ function ProfileAvatar() {
   );
 }
 
-function SectionTitle({ icon, children, trailing, headingStyle }) {
+function SectionTitle({ icon, children, trailing, headingStyle, titleStyle }) {
   const styles = useStyles();
   return (
     <View style={[styles.sectionHeading, headingStyle]}>
       <ProfileIcon name={icon} size={15} />
-      <Text style={styles.sectionTitle}>{children}</Text>
+      <Text style={[styles.sectionTitle, titleStyle]}>{children}</Text>
       {trailing}
     </View>
   );
@@ -230,8 +230,9 @@ export default function ProfileScreen({ navigation }) {
         <View style={styles.section}>
           <SectionTitle
             icon="user"
+            titleStyle={styles.personalDataTitle}
             trailing={<View style={styles.protectedLabel}><ProfileIcon name="lock" size={11} color="#2D5A43" /><Text style={styles.protectedText}>Protegido</Text></View>}
-          >DADOS PESSOAIS &amp; CADASTRO</SectionTitle>
+          >Dados pessoais e cadastro</SectionTitle>
           <View style={styles.detailsCard}>
             <ProfileField label="NOME COMPLETO" value={profile.name} icon="user" editing={editing} onChangeText={(value) => setDraft({ ...draft, name: value })} />
             <ProfileField label="E-MAIL DE CONTATO" value={profile.email} icon="email" />
