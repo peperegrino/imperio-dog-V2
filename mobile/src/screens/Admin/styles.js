@@ -1,11 +1,11 @@
-import textStyles from '../../theme/textStyles';
+import { createResponsiveStyles } from '../../theme/textStyles';
 import { StyleSheet } from 'react-native';
 
 import { colors } from '../../theme/colors';
 import { radius } from '../../theme/radius';
 import { typography } from '../../theme/typography';
 
-export const styles = StyleSheet.create({
+export const useStyles = createResponsiveStyles((textStyles, isDesktop) => ({
   safeArea: {
     flex: 1,
     backgroundColor: colors.surface,
@@ -107,7 +107,7 @@ export const styles = StyleSheet.create({
     color: colors.white
   },
   financialCard: {
-    height: 156,
+    minHeight: 156,
     overflow: 'hidden',
     marginTop: 18,
     padding: 20,
@@ -126,6 +126,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   financialLabel: {
+    flexShrink: 1,
     ...textStyles.label,
     color: '#B58C63'
   },
@@ -154,12 +155,14 @@ export const styles = StyleSheet.create({
   },
   sectionHeading: {
     minHeight: 28,
+    gap: 8,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: 13,
   },
   sectionTitle: {
+    flexShrink: 1,
     ...textStyles.sectionTitle,
     color: colors.textDark
   },
@@ -180,8 +183,8 @@ export const styles = StyleSheet.create({
   },
   summaryCard: {
     width: '48.4%',
-    height: 120,
-    padding: 15,
+    minHeight: 120,
+    padding: isDesktop ? 15 : 12,
     backgroundColor: colors.surface,
     borderColor: '#F0ECE7',
     borderWidth: 1,
@@ -194,11 +197,13 @@ export const styles = StyleSheet.create({
   },
   summaryTopRow: {
     minHeight: 28,
+    gap: 4,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
   summaryLabel: {
+    flexShrink: 1,
     ...textStyles.label,
     color: '#B58C63',
     textTransform: 'uppercase'
@@ -213,7 +218,7 @@ export const styles = StyleSheet.create({
   summaryValue_red: { color: colors.primary },
   summaryValue_brown: { color: colors.textDark },
   summaryDetail: {
-    ...textStyles.body,
+    ...(isDesktop ? textStyles.body : textStyles.caption),
     marginTop: 3,
     color: colors.textMuted
   },
@@ -283,7 +288,8 @@ export const styles = StyleSheet.create({
   quickAction: {
     flex: 1,
     minWidth: 0,
-    height: 52,
+    minHeight: 52,
+    paddingVertical: 8,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -399,7 +405,7 @@ export const styles = StyleSheet.create({
     color: colors.textDark
   },
   serviceName: {
-    ...textStyles.cardTitle,
+    ...(isDesktop ? textStyles.cardTitle : textStyles.body),
     marginTop: 1,
     color: colors.textMuted
   },
@@ -409,9 +415,17 @@ export const styles = StyleSheet.create({
     color: colors.textGray
   },
   recentChargeAmount: {
-    width: 99,
-    alignItems: 'flex-end',
+    width: isDesktop ? 110 : '100%',
+    alignItems: isDesktop ? 'flex-end' : 'center',
+    ...(isDesktop ? {} : {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'space-between',
+      gap: 8,
+      paddingTop: 8,
+    }),
   },
+  recentChargeCompact: { flexDirection: 'column', alignItems: 'stretch' },
   amountText: {
     ...textStyles.amount,
     color: colors.textDark
@@ -420,8 +434,8 @@ export const styles = StyleSheet.create({
     minHeight: 27,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 7,
-    paddingHorizontal: 11,
+    marginTop: isDesktop ? 7 : 0,
+    paddingHorizontal: isDesktop ? 11 : 8,
     borderWidth: 1,
     borderRadius: 14,
   },
@@ -492,4 +506,4 @@ export const styles = StyleSheet.create({
     color: colors.primary,
     fontFamily: typography.fontFamily.bold,
   },
-});
+}));

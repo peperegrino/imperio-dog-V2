@@ -21,7 +21,7 @@ import { colors } from '../../theme/colors';
 import { api } from '../../services/api';
 import { ResourceState, useResource } from '../../components/ConnectedUI';
 import { showConfirm } from '../../utils/alert';
-import { styles } from './styles';
+import { useStyles } from './styles';
 
 
 
@@ -58,6 +58,7 @@ function Icon({ name, size = 20, color = colors.primary }) {
 }
 
 function Currency({ amount, unit }) {
+  const styles = useStyles();
   return (
     <View style={styles.currencyLine}>
       <Text style={styles.currencyPrefix}>R$</Text>
@@ -68,6 +69,7 @@ function Currency({ amount, unit }) {
 }
 
 function RateList({ service }) {
+  const styles = useStyles();
   if (!service.rates?.length) return null;
 
   if (service.layout === 'grid') {
@@ -75,7 +77,7 @@ function RateList({ service }) {
       <View style={styles.rateGrid}>
         {service.rates.map((rate) => (
           <View key={rate.label} style={styles.gridRate}>
-            <Text numberOfLines={1} style={styles.rateLabel}>{rate.label}</Text>
+            <Text style={styles.rateLabel}>{rate.label}</Text>
             <Currency amount={rate.amount} />
           </View>
         ))}
@@ -88,8 +90,8 @@ function RateList({ service }) {
       {service.rates.map((rate) => (
         <View key={rate.label} style={styles.rateRow}>
           <View style={styles.rateCopy}>
-            <Text numberOfLines={1} style={styles.rateName}>{rate.label}</Text>
-            {rate.detail ? <Text numberOfLines={1} style={styles.rateDetail}>{rate.detail}</Text> : null}
+            <Text style={styles.rateName}>{rate.label}</Text>
+            {rate.detail ? <Text style={styles.rateDetail}>{rate.detail}</Text> : null}
           </View>
           <Currency amount={rate.amount} unit={rate.unit} />
         </View>
@@ -99,6 +101,7 @@ function RateList({ service }) {
 }
 
 function ServiceCard({ service, onEdit }) {
+  const styles = useStyles();
   return (
     <View style={styles.serviceCard}>
       <View style={styles.serviceHeading}>
@@ -127,6 +130,7 @@ function ServiceCard({ service, onEdit }) {
 }
 
 export default function ServicesScreen({ navigation, route }) {
+  const styles = useStyles();
   const desktopLayout = useResponsive().isDesktop;
   const homeRoute = route.params?.homeRoute || 'Admin';
   const insets = useSafeAreaInsets();

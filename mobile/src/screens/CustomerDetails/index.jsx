@@ -4,9 +4,10 @@ import { Pressable, Text, View } from 'react-native';
 import { showConfirm } from '../../utils/alert';
 import { Action, Card, date, Field, Message, money, Page, ResourceState, statusLabel, useResource } from '../../components/ConnectedUI';
 import { api } from '../../services/api';
-import { styles } from './styles';
+import { useStyles } from './styles';
 
 export default function CustomerDetailsScreen({ navigation, route }) {
+  const styles = useStyles();
   const customerId = route.params?.customerId;
   const customers = useResource('/admin/customers');
   const pets = useResource('/admin/pets');
@@ -224,5 +225,6 @@ export default function CustomerDetailsScreen({ navigation, route }) {
 }
 
 function Detail({ label, value, last = false }) {
+  const styles = useStyles();
   return <View style={[styles.detailRow, last && styles.detailRowLast]}><Text style={styles.label}>{label}</Text><Text style={styles.value}>{value || 'Não informado'}</Text></View>;
 }

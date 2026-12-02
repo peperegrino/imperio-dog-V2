@@ -9,9 +9,10 @@ import {
   ResourceState,
   useResource,
 } from '../../components/ConnectedUI';
-import { styles } from './styles';
+import { useStyles } from './styles';
 
 export default function CustomersListScreen({ navigation }) {
+  const styles = useStyles();
   const resource = useResource('/admin/customers');
   const [expandedCustomerId, setExpandedCustomerId] = useState(null);
   const customers = Array.isArray(resource.data) ? resource.data : [];

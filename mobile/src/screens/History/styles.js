@@ -1,10 +1,10 @@
-import textStyles from '../../theme/textStyles';
+import { createResponsiveStyles } from '../../theme/textStyles';
 import { StyleSheet } from 'react-native';
 
 import { colors } from '../../theme/colors';
 import { typography } from '../../theme/typography';
 
-export const styles = StyleSheet.create({
+export const useStyles = createResponsiveStyles((textStyles) => ({
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,
@@ -43,7 +43,7 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
     paddingHorizontal: 18,
     paddingTop: 22,
-    paddingBottom: 100,
+    paddingBottom: 24,
   },
   intro: {
     marginBottom: 18,
@@ -243,6 +243,7 @@ export const styles = StyleSheet.create({
     color: colors.textGray
   },
   detailValue: {
+    flexShrink: 1,
     ...textStyles.body,
     maxWidth: '68%',
     color: colors.textMuted,
@@ -279,4 +280,4 @@ export const styles = StyleSheet.create({
     color: colors.textGray,
     textAlign: 'center'
   },
-});
+}));

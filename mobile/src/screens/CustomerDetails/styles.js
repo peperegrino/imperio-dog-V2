@@ -1,7 +1,7 @@
-import textStyles from '../../theme/textStyles';
+import { createResponsiveStyles } from '../../theme/textStyles';
 import { StyleSheet } from 'react-native';
 
-export const styles = StyleSheet.create({
+export const useStyles = createResponsiveStyles((textStyles) => ({
   heading: { gap: 5, marginBottom: 8 },
   eyebrow: {
     ...textStyles.label,
@@ -32,8 +32,9 @@ export const styles = StyleSheet.create({
     color: '#776C67'
   },
   value: {
-    ...textStyles.button,
+    ...textStyles.body,
     flex: 1,
+    minWidth: 0,
     color: '#332522',
     textAlign: 'right'
   },
@@ -47,7 +48,7 @@ export const styles = StyleSheet.create({
     marginTop: 8
   },
   chargeHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  chargeCopy: { flex: 1, gap: 3 },
+  chargeCopy: { flex: 1, minWidth: 0, gap: 3 },
   muted: {
     ...textStyles.caption,
     color: '#776C67'
@@ -61,4 +62,4 @@ export const styles = StyleSheet.create({
     ...textStyles.button,
     color: '#722F37'
   },
-});
+}));

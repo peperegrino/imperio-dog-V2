@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
   title: {
     color: colors.primary,
     fontFamily: typography.fontFamily.bold,
-    fontSize: 20,
+    fontSize: 18,
     textAlign: 'center',
   },
   message: {
@@ -121,10 +121,12 @@ const styles = StyleSheet.create({
     color: colors.primary,
     fontFamily: typography.fontFamily.semibold,
     fontSize: 14,
+    textAlign: 'center',
   },
   confirmText: {
     color: '#FFFFFF',
     fontFamily: typography.fontFamily.semibold,
     fontSize: 14,
+    textAlign: 'center',
   },
 });

@@ -1,8 +1,8 @@
-import textStyles from '../../theme/textStyles';
+import { createResponsiveStyles } from '../../theme/textStyles';
 import { useCallback, useRef, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import * as ImagePicker from 'expo-image-picker';
-import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, Text, View } from 'react-native';
 
 import { api } from '../../services/api';
 import { colors } from '../../theme/colors';
@@ -10,6 +10,7 @@ import { colors } from '../../theme/colors';
 const MAX_BASE64_LENGTH = 4 * Math.ceil((4 * 1024 * 1024) / 3);
 
 export default function ProfilePhoto({ path, label, fallback, size, readOnly = false, allowRemove = false, compact = false }) {
+  const styles = useStyles();
   const [photo, setPhoto] = useState(null);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
@@ -83,7 +84,7 @@ export default function ProfilePhoto({ path, label, fallback, size, readOnly = f
   }
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, compact && { width: size, flexShrink: 0 }]}>
       {photo ? (
         <Image
           accessibilityLabel={label}
@@ -131,7 +132,7 @@ export default function ProfilePhoto({ path, label, fallback, size, readOnly = f
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createResponsiveStyles((textStyles) => ({
   compactButton: {
     minHeight: 44,
     justifyContent: 'center',
@@ -139,6 +140,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   compactText: {
+    textAlign: 'center',
     ...textStyles.label,
     color: '#722F37',
   },
@@ -192,4 +194,4 @@ const styles = StyleSheet.create({
     maxWidth: 320,
     lineHeight: 20,
   },
-});
+}));

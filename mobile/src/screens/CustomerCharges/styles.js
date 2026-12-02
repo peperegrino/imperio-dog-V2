@@ -1,9 +1,9 @@
-import textStyles from '../../theme/textStyles';
+import { createResponsiveStyles } from '../../theme/textStyles';
 import { StyleSheet } from 'react-native';
 import { colors } from '../../theme/colors';
 import { typography } from '../../theme/typography';
 
-export const styles = StyleSheet.create({
+export const useStyles = createResponsiveStyles((textStyles) => ({
   safeArea: { flex: 1, alignSelf: 'center', width: '100%', maxWidth: 390, backgroundColor: '#FAF8F5' },
   header: {
     flexDirection: 'row', alignItems: 'center',
@@ -28,7 +28,7 @@ export const styles = StyleSheet.create({
     marginLeft: 16,
   },
   headerSpacer: { width: 40 },
-  content: { width: '100%', maxWidth: 390, alignSelf: 'center', paddingHorizontal: 20, paddingTop: 22, paddingBottom: 130 },
+  content: { width: '100%', maxWidth: 390, alignSelf: 'center', paddingHorizontal: 20, paddingTop: 22, paddingBottom: 24 },
   heading: { marginBottom: 18 },
   eyebrow: {
     ...textStyles.label,
@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
     color: '#776C67'
   },
   summary: { flexDirection: 'row', paddingVertical: 15, backgroundColor: '#FFFFFF', borderRadius: 16, borderWidth: 1, borderColor: '#F0ECE7', marginBottom: 15 },
-  summaryItem: { flex: 1, alignItems: 'center' },
+  summaryItem: { flex: 1, minWidth: 0, paddingHorizontal: 2, alignItems: 'center' },
   summaryValue: {
     ...textStyles.metric,
     color: '#722F37'
@@ -56,6 +56,7 @@ export const styles = StyleSheet.create({
   summary_paid: { color: '#2D6A4F' },
   summary_overdue: { color: '#A12A35' },
   summaryLabel: {
+    textAlign: 'center',
     ...textStyles.label,
     marginTop: 3,
     color: '#776C67'
@@ -107,12 +108,13 @@ export const styles = StyleSheet.create({
   statusText_cancelled: { color: '#776C67' },
   statusText_neutral: { color: '#776C67' },
   divider: { height: StyleSheet.hairlineWidth, marginVertical: 12, backgroundColor: '#EEE8E1' },
-  infoRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 },
+  infoRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 10, marginBottom: 8 },
   caption: {
     ...textStyles.caption,
     color: '#817873'
   },
   infoValue: {
+    flexShrink: 1,
     ...textStyles.body,
     maxWidth: '70%',
     color: '#443936',
@@ -153,4 +155,4 @@ export const styles = StyleSheet.create({
     ...textStyles.button,
     color: '#FFFFFF'
   },
-});
+}));

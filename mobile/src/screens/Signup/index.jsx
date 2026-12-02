@@ -20,7 +20,7 @@ import Input from '../../components/Input';
 import LogoHeader from '../../components/LogoHeader';
 import { api } from '../../services/api';
 import { showConfirm } from '../../utils/alert';
-import { styles } from './styles';
+import { useStyles } from './styles';
 
 const addressFields = [
   ['phone', 'Telefone'], ['cpf', 'CPF'], ['zipCode', 'CEP'],
@@ -45,6 +45,7 @@ function isValidCpf(value) {
 }
 
 export default function SignupScreen({ navigation }) {
+  const styles = useStyles();
   const [errors, setErrors] = useState({});
   const clearError = key => setErrors(previous => ({ ...previous, [key]: undefined, form: undefined }));
   const [address, setAddress] = useState({});

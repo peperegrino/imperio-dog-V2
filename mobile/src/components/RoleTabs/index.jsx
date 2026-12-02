@@ -22,7 +22,6 @@ export default function RoleTabs({ activeRole, onChange, disabled = false }) {
             onPress={() => onChange(role.key)}
             style={[
               styles.tab,
-              role.key === 'equipe' && styles.teamTab,
               active ? styles.activeTab : styles.inactiveTab,
             ]}
           >

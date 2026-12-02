@@ -1,7 +1,7 @@
-import textStyles from '../../theme/textStyles';
+import { createResponsiveStyles } from '../../theme/textStyles';
 import { StyleSheet } from 'react-native';
 
-export const styles = StyleSheet.create({
+export const useStyles = createResponsiveStyles((textStyles) => ({
   heading: {
     gap: 6,
   },
@@ -57,4 +57,4 @@ export const styles = StyleSheet.create({
     ...textStyles.button,
     color: '#722F37'
   },
-});
+}));

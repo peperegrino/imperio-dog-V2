@@ -10,7 +10,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { date, Field, money, statusLabel, ResourceState, useResource } from '../../components/ConnectedUI';
 import { colors } from '../../theme/colors';
 import { emptyChargeFilters, filterCharges, paymentStatusMatches } from '../../utils/chargeFilters';
-import { styles } from './styles';
+import { useStyles } from './styles';
 
 const filters = [
   { key: 'ALL', label: 'Todas' },
@@ -29,6 +29,7 @@ const statusDetails = {
 };
 
 function ChargeHistoryCard({ charge, openCharge }) {
+  const styles = useStyles();
   const status = statusDetails[charge.status] || {
     label: statusLabel[charge.originalStatus] || 'Status não informado',
     tone: 'neutral',
@@ -58,7 +59,7 @@ function ChargeHistoryCard({ charge, openCharge }) {
       </View>
       <View style={styles.detailRow}>
         <Text style={styles.detailLabel}>Serviço</Text>
-        <Text numberOfLines={2} style={styles.detailValue}>{charge.serviceName}</Text>
+        <Text style={styles.detailValue}>{charge.serviceName}</Text>
       </View>
       <View style={styles.cardFooter}>
         <View>
@@ -74,6 +75,7 @@ function ChargeHistoryCard({ charge, openCharge }) {
 }
 
 export default function HistoryScreen({ navigation }) {
+  const styles = useStyles();
   const desktopLayout = useResponsive().isDesktop;
   const { session } = useAuth();
   const admin = session.role === 'ADMIN';

@@ -18,9 +18,10 @@ import SecurityFooter from '../../components/SecurityFooter';
 import { useAuth } from '../../contexts/AuthContext';
 import { ApiError } from '../../services/api';
 import { showAlert } from '../../utils/alert';
-import { styles } from './styles';
+import { useStyles } from './styles';
 
 export default function LoginScreen({ navigation, route }) {
+  const styles = useStyles();
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [mostrarSenha, setMostrarSenha] = useState(false);

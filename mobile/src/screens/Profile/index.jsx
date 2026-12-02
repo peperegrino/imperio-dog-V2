@@ -20,7 +20,7 @@ import AppNavigation from '../../components/AppNavigation';
 import { showAlert } from '../../utils/alert';
 import { colors } from '../../theme/colors';
 
-import { styles } from './styles';
+import { useStyles } from './styles';
 
 
 const profileAvatarSvg = `<svg width="106" height="107" viewBox="0 0 106 107" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -69,6 +69,7 @@ function ProfileIcon({ name, size = 18, color = colors.primary }) {
 }
 
 function ProfileAvatar() {
+  const styles = useStyles();
   return (
     <View style={styles.avatarGraphic}>
       <SvgXml height={107} width={106} xml={profileAvatarSvg} />
@@ -77,6 +78,7 @@ function ProfileAvatar() {
 }
 
 function SectionTitle({ icon, children, trailing, headingStyle }) {
+  const styles = useStyles();
   return (
     <View style={[styles.sectionHeading, headingStyle]}>
       <ProfileIcon name={icon} size={15} />
@@ -87,6 +89,7 @@ function SectionTitle({ icon, children, trailing, headingStyle }) {
 }
 
 function PetCard({ id, name, breed, size, icon, onPress }) {
+  const styles = useStyles();
   return (
     <Pressable
       accessibilityRole="button"
@@ -112,6 +115,7 @@ function PetCard({ id, name, breed, size, icon, onPress }) {
 }
 
 function ProfileField({ label, value, icon, editing, onChangeText, last = false }) {
+  const styles = useStyles();
   return (
     <View style={[styles.profileField, last && styles.profileFieldLast]}>
       <View style={styles.profileFieldText}>
@@ -133,6 +137,7 @@ function ProfileField({ label, value, icon, editing, onChangeText, last = false 
 }
 
 export default function ProfileScreen({ navigation }) {
+  const styles = useStyles();
   const desktopLayout = useResponsive().isDesktop;
   const { session, signOut } = useAuth();
   const admin = session.role === 'ADMIN';

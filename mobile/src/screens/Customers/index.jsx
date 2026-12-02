@@ -20,7 +20,7 @@ import { showConfirm } from '../../utils/alert';
 import CustomerIcon from '../../components/CustomerIcons';
 import { colors } from '../../theme/colors';
 
-import { styles } from './styles';
+import { useStyles } from './styles';
 
 const initialValues = {
   tutorName: '',
@@ -149,6 +149,7 @@ function validate(values) {
 }
 
 function FormField({ field, value, onChangeText, error, inputRef, onSubmitEditing, last }) {
+  const styles = useStyles();
   const label = `${field.label}${field.required ? ' *' : ''}`;
   return (
     <View style={[styles.field, last && styles.lastField]}>
@@ -178,6 +179,7 @@ function FormField({ field, value, onChangeText, error, inputRef, onSubmitEditin
 }
 
 export default function CustomersScreen({ navigation, route }) {
+  const styles = useStyles();
   const desktopLayout = useResponsive().isDesktop;
   const homeRoute = route.params?.homeRoute || 'Admin';
   const [values, setValues] = useState(initialValues);

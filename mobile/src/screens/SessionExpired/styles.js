@@ -1,9 +1,7 @@
-import textStyles from '../../theme/textStyles';
-import { StyleSheet } from 'react-native';
+import { createResponsiveStyles } from '../../theme/textStyles';
 import { colors } from '../../theme/colors';
-import { typography } from '../../theme/typography';
 
-export const styles = StyleSheet.create({
+export const useStyles = createResponsiveStyles((textStyles) => ({
   safeArea: { flex: 1, backgroundColor: '#FAF8F5' },
   content: { flex: 1, alignSelf: 'center', justifyContent: 'center', width: '100%', maxWidth: 390, paddingHorizontal: 24 },
   iconWrap: { width: 88, height: 88, alignSelf: 'center', alignItems: 'center', justifyContent: 'center', marginBottom: 25, borderRadius: 44, backgroundColor: '#F3E9DF', borderWidth: 1, borderColor: '#E8D8C8' },
@@ -47,4 +45,4 @@ export const styles = StyleSheet.create({
     color: '#8A817D',
     textAlign: 'center'
   },
-});
+}));

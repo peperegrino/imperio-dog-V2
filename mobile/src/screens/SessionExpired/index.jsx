@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { Pressable, StatusBar, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../../contexts/AuthContext';
-import { styles } from './styles';
+import { useStyles } from './styles';
 
 export default function SessionExpiredScreen() {
+  const styles = useStyles();
   const { signOut } = useAuth();
   const [error, setError] = useState('');
   const [isClearing, setIsClearing] = useState(false);

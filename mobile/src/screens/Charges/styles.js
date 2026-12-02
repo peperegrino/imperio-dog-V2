@@ -1,10 +1,8 @@
-import textStyles from '../../theme/textStyles';
-import { StyleSheet } from 'react-native';
+import { createResponsiveStyles } from '../../theme/textStyles';
 
 import { colors } from '../../theme/colors';
-import { typography } from '../../theme/typography';
 
-export const styles = StyleSheet.create({
+export const useStyles = createResponsiveStyles((textStyles) => ({
   container: {
     flex: 1,
     alignSelf: 'center',
@@ -155,4 +153,4 @@ export const styles = StyleSheet.create({
     color: colors.textMuted,
     textAlign: 'center'
   },
-});
+}));

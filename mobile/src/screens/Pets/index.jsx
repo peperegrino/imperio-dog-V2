@@ -11,9 +11,10 @@ import { useAuth } from '../../contexts/AuthContext';
 import { Card, Message, ResourceState, date, useResource } from '../../components/ConnectedUI';
 import ProfilePhoto from '../../components/ProfilePhoto';
 import { colors } from '../../theme/colors';
-import { styles } from './styles';
+import { useStyles } from './styles';
 
 function PetInfo({ label, value }) {
+  const styles = useStyles();
   return (
     <View style={styles.infoItem}>
       <Text style={styles.infoLabel}>{label}</Text>
@@ -23,7 +24,9 @@ function PetInfo({ label, value }) {
 }
 
 export default function PetsScreen({ navigation }) {
-  const desktopLayout = useResponsive().isDesktop;
+  const styles = useStyles();
+  const { isDesktop: desktopLayout, isSmallMobile } = useResponsive();
+  const photoSize = desktopLayout ? 96 : isSmallMobile ? 72 : 80;
   const { session } = useAuth();
   const admin = session.role === 'ADMIN';
   const homeRoute = admin ? 'Admin' : 'Home';
@@ -88,11 +91,11 @@ const removePet = async () => {
               <ProfilePhoto
                 path={`/account/pets/${pet.id}/photo`}
                 label={`Foto de ${pet.name}`}
-                size={96}
+                size={photoSize}
                 compact
                 fallback={
-                  <View style={styles.petAvatar}>
-                    <SvgXml width={40} height={40} xml={'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#B58B63" stroke-width="1.5"><ellipse cx="5" cy="9" rx="2" ry="3"/><ellipse cx="10" cy="5" rx="2" ry="3"/><ellipse cx="16" cy="5" rx="2" ry="3"/><ellipse cx="21" cy="10" rx="2" ry="3"/><path d="M5 18c0-3 4-7 7-7s7 4 7 7c0 5-5 2-7 2s-7 3-7-2Z"/></svg>'} />
+                  <View style={[styles.petAvatar, { width: photoSize, height: photoSize, borderRadius: photoSize / 2 }]}>
+                    <SvgXml width={32} height={32} xml={'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#B58B63" stroke-width="1.5"><ellipse cx="5" cy="9" rx="2" ry="3"/><ellipse cx="10" cy="5" rx="2" ry="3"/><ellipse cx="16" cy="5" rx="2" ry="3"/><ellipse cx="21" cy="10" rx="2" ry="3"/><path d="M5 18c0-3 4-7 7-7s7 4 7 7c0 5-5 2-7 2s-7 3-7-2Z"/></svg>'} />
                   </View>
                 }
               />

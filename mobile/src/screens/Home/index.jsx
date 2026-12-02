@@ -17,7 +17,7 @@ import AppNavigation from '../../components/AppNavigation';
 import SideMenu from '../../components/SideMenu';
 import { useAuth } from '../../contexts/AuthContext';
 import { api } from '../../services/api';
-import { styles } from './styles';
+import { useStyles } from './styles';
 import { showAlert } from '../../utils/alert';
 import {
   bellXml,
@@ -39,6 +39,7 @@ function Icon({ xml, size = 16 }) {
 }
 
 function StatusPill({ children, tone = 'neutral' }) {
+  const styles = useStyles();
   return (
     <View style={[styles.statusPill, styles[`statusPill_${tone}`]]}>
       <Text style={[styles.statusText, styles[`statusText_${tone}`]]}>
@@ -81,6 +82,7 @@ function filterCharges(charges, filter) {
 }
 
 function ChargeCard({ charge, onOpenCharges }) {
+  const styles = useStyles();
   const status = getChargeStatus(charge.status);
   const dueDate = formatDate(charge.dueDate);
 
@@ -114,6 +116,7 @@ function ChargeCard({ charge, onOpenCharges }) {
 }
 
 export default function HomeScreen({ navigation }) {
+  const styles = useStyles();
   const { signOut } = useAuth();
   const { isDesktop, isTablet } = useResponsive();
   const [activeFilter, setActiveFilter] = useState('all');

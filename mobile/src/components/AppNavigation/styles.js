@@ -5,17 +5,13 @@ import { typography } from '../../theme/typography';
 
 export const styles = StyleSheet.create({
   blur: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    zIndex: 20,
     backgroundColor: colors.white,
     borderTopColor: 'rgba(237,213,208,0.4)',
     borderTopWidth: 1,
   },
   container: {
-    height: 64,
+    minHeight: 64,
+    paddingVertical: 6,
     paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
@@ -23,11 +19,14 @@ export const styles = StyleSheet.create({
   },
   item: {
     flex: 1,
+    minWidth: 0,
+    minHeight: 44,
     alignItems: 'center',
     justifyContent: 'center',
     gap: 4,
   },
   label: {
+    textAlign: 'center',
     fontSize: 11,
     letterSpacing: 0.25,
     lineHeight: 15,

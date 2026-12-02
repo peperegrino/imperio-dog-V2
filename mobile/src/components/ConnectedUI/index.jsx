@@ -1,4 +1,4 @@
-import textStyles from '../../theme/textStyles';
+import { createResponsiveStyles, useTextStyles } from '../../theme/textStyles';
 import ScreenHeader from '../ScreenHeader';
 import useResponsive from '../../hooks/useResponsive';
 import { useCallback, useState } from "react";
@@ -7,7 +7,6 @@ import {
   ActivityIndicator,
   Pressable,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   View,
@@ -55,6 +54,7 @@ export function useResource(path) {
   return { data, error, loading, reload };
 }
 export function Action({ title, onPress, disabled = false }) {
+  const s = useConnectedStyles();
   return (
     <Pressable
       accessibilityRole="button"
@@ -73,6 +73,7 @@ export function Field({
   secret = false,
   ...props
 }) {
+  const s = useConnectedStyles();
   return (
     <View style={s.field}>
       <Text style={s.label}>{label}</Text>
@@ -88,9 +89,11 @@ export function Field({
   );
 }
 export function Card({ children }) {
+  const s = useConnectedStyles();
   return <View style={s.card}>{children}</View>;
 }
 export function Message({ children }) {
+  const s = useConnectedStyles();
   return (
     <Text accessibilityLiveRegion="polite" style={s.message}>
       {children}
@@ -98,6 +101,7 @@ export function Message({ children }) {
   );
 }
 export function ResourceState({ resource }) {
+  const s = useConnectedStyles();
   return resource.loading ? (
     <ActivityIndicator color="#722F37" />
   ) : resource.error ? (
@@ -109,6 +113,8 @@ export function ResourceState({ resource }) {
   ) : null;
 }
 export function Choose({ label, items, value, onChange }) {
+  const textStyles = useTextStyles();
+  const s = useConnectedStyles();
   return (
     <Card>
       <Text style={s.label}>{label}</Text>
@@ -139,6 +145,7 @@ export function Choose({ label, items, value, onChange }) {
   );
 }
 export function Page({ title, navigation, children, presentation }) {
+  const s = useConnectedStyles();
   const { isDesktop } = useResponsive();
   const { session } = useAuth();
   const homeRoute = session?.role === "ADMIN" ? "Admin" : "Home";
@@ -161,7 +168,7 @@ export function Page({ title, navigation, children, presentation }) {
     </SafeAreaView>
   );
 }
-export const s = StyleSheet.create({
+export const useConnectedStyles = createResponsiveStyles((textStyles) => ({
   page: { flex: 1, alignSelf: "center", width: "100%", maxWidth: 390, backgroundColor: "#F8F5F0" },
   header: {
     padding: 16,
@@ -170,8 +177,8 @@ export const s = StyleSheet.create({
     justifyContent: "space-between",
     gap: 10,
   },
-  title: { fontSize: 20, fontWeight: "700", color: "#722F37" },
-  content: { padding: 20, gap: 16, paddingBottom: 150 },
+  title: { ...textStyles.cardTitle, color: "#722F37" },
+  content: { padding: 20, gap: 16, paddingBottom: 24 },
   card: {
     backgroundColor: "#fff",
     borderRadius: 18,
@@ -201,7 +208,7 @@ export const s = StyleSheet.create({
     alignItems: "center",
     marginVertical: 4,
   },
-  buttonText: { ...textStyles.button, color: "#fff" },
+  buttonText: { ...textStyles.button, color: "#fff", textAlign: "center" },
   message: { ...textStyles.body, color: "#694B42" },
   errorState: {
     padding: 16,
@@ -220,4 +227,4 @@ export const s = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: "#eee",
   },
-});
+}));

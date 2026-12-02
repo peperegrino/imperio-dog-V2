@@ -16,13 +16,14 @@ import { useAuth } from '../../contexts/AuthContext';
 import { api } from '../../services/api';
 import { Choose, ResourceState, useResource } from '../../components/ConnectedUI';
 import { colors } from '../../theme/colors';
-import { styles } from './styles';
+import { useStyles } from './styles';
 
 const dogBreeds = 'Akita,American Bully,Basset Hound,Beagle,Border Collie,Boxer,Bull Terrier,Bulldog Frances,Bulldog Ingles,Cane Corso,Chihuahua,Chow Chow,Cocker Spaniel,Collie,Dachshund,Dalmata,Dobermann,Dogo Argentino,Dogue Alemao,Fila Brasileiro,Golden Retriever,Husky Siberiano,Jack Russell Terrier,Labrador,Lhasa Apso,Lulu da Pomerania,Maltes,Mastiff,Pastor Alemao,Pastor Belga,Pastor Australiano,Pequines,Pinscher,Pitbull,Poodle,Pug,Rottweiler,Samoieda,Sao Bernardo,Schnauzer,Shar Pei,Shiba Inu,Shih Tzu,Spitz Alemao,Terra Nova,Weimaraner,Whippet,Yorkshire Terrier'.split(',');
 
 const catBreeds = 'Abissinio,Angora,Azul Russo,Bengal,Birmanes,Bombaim,British Shorthair,Burmese,Chartreux,Cornish Rex,Devon Rex,Exotico,Himalaio,Maine Coon,Manx,Munchkin,Noruegues da Floresta,Ocicat,Oriental,Persa,Ragdoll,Savannah,Scottish Fold,Siames,Siberiano,Somali,Sphynx,Tonquines,Van Turco'.split(',');
 
 function BreedSelector({ species, value, onChange, error }) {
+  const styles = useStyles();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const options = ['Sem raca definida (SRD)', ...(species === 'Gato' ? catBreeds : dogBreeds), 'Outra raca'];
@@ -134,6 +135,7 @@ function FormField({
   multiline = false,
   required = true,
 }) {
+  const styles = useStyles();
   return (
     <View style={styles.field}>
       <Text style={styles.fieldLabel}>
@@ -177,6 +179,7 @@ function FormField({
 }
 
 function ChoiceField({ label, options, value, onChange, error, required = true }) {
+  const styles = useStyles();
   return (
     <View style={styles.field}>
       <Text style={styles.fieldLabel}>
@@ -205,6 +208,7 @@ function ChoiceField({ label, options, value, onChange, error, required = true }
 }
 
 export default function NewPetScreen({ navigation, route }) {
+  const styles = useStyles();
   const pet = route?.params?.pet;
   const editing = Boolean(pet?.id);
   const { session } = useAuth();
@@ -315,7 +319,7 @@ if (editing) {
           <View style={styles.formCard}>
             <View style={styles.sectionHeading}>
               <View style={styles.sectionMark}><Text style={styles.sectionMarkText}>01</Text></View>
-              <View>
+              <View style={styles.sectionHeadingCopy}>
                 <Text style={styles.sectionTitle}>Informações do pet</Text>
                 <Text style={styles.sectionSubtitle}>Dados básicos e identificação</Text>
               </View>
@@ -363,7 +367,7 @@ if (editing) {
             <View style={styles.sectionDivider} />
             <View style={styles.sectionHeading}>
               <View style={styles.sectionMark}><Text style={styles.sectionMarkText}>02</Text></View>
-              <View>
+              <View style={styles.sectionHeadingCopy}>
                 <Text style={styles.sectionTitle}>Responsável e observações</Text>
                 <Text style={styles.sectionSubtitle}>Vínculo e cuidados especiais</Text>
               </View>

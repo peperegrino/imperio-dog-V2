@@ -1,14 +1,12 @@
-import textStyles from '../../theme/textStyles';
-import { StyleSheet } from 'react-native';
+import { createResponsiveStyles } from '../../theme/textStyles';
 
 import { colors } from '../../theme/colors';
-import { typography } from '../../theme/typography';
 
-export const styles = StyleSheet.create({
+export const useStyles = createResponsiveStyles((textStyles, isDesktop) => ({
   petIdentity: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 16,
+    gap: isDesktop ? 16 : 12,
     paddingVertical: 8,
   },
   petIdentityText: {
@@ -17,17 +15,14 @@ export const styles = StyleSheet.create({
     gap: 6,
   },
   petAvatar: {
-    width: 96,
-    height: 96,
     borderRadius: 48,
     backgroundColor: '#F5EBE0',
     alignItems: 'center',
     justifyContent: 'center',
   },
   petName: {
-    ...textStyles.sectionTitle,
-    fontSize: 20,
-    lineHeight: 28,
+    ...textStyles.cardTitle,
+    ...(isDesktop ? { fontSize: 20, lineHeight: 28 } : {}),
     color: '#332522',
     textTransform: 'capitalize',
   },
@@ -36,6 +31,7 @@ export const styles = StyleSheet.create({
     color: '#786B65',
   },
   speciesBadge: {
+    maxWidth: '100%',
     alignSelf: 'flex-start',
     paddingHorizontal: 12,
     paddingVertical: 5,
@@ -117,7 +113,7 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
     paddingHorizontal: 18,
     paddingTop: 22,
-    paddingBottom: 100,
+    paddingBottom: 24,
   },
   intro: {
     marginBottom: 18,
@@ -171,7 +167,9 @@ export const styles = StyleSheet.create({
   },
   addButton: {
     minHeight: 46,
-    minWidth: 190,
+    maxWidth: '100%',
+    minWidth: isDesktop ? 190 : undefined,
+    paddingVertical: 8,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 28,
@@ -180,10 +178,11 @@ export const styles = StyleSheet.create({
     borderRadius: 13,
   },
   addButtonText: {
+    textAlign: 'center',
     ...textStyles.button,
     color: colors.white
   },
   pressed: {
     opacity: 0.85,
   },
-});
+}));

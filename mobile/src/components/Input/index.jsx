@@ -1,4 +1,4 @@
-import textStyles from '../../theme/textStyles';
+import { useTextStyles } from '../../theme/textStyles';
 import { Pressable, Text, TextInput, View } from 'react-native';
 
 import EyeIcon from '../icons/EyeIcon';
@@ -16,6 +16,7 @@ export default function Input({
   onToggleSecure,
   error,
 }) {
+  const textStyles = useTextStyles();
   return (
     <View style={styles.container}>
       <Text style={styles.label}>{label}</Text>

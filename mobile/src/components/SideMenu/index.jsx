@@ -102,8 +102,8 @@ export default function SideMenu({ navigation, currentRoute, onLogout, buttonSty
                         style={[styles.item, active && styles.activeItem]}
                       >
                         <View style={styles.itemIcon}>
-                          {icon === 'pet' ? <CustomerIcon name="pet" /> : (
-                            <HomeIcon name={icon} size={19} color={active ? colors.primary : colors.textMuted} />
+                          {icon === 'pet' ? <CustomerIcon name="pet" size={20} /> : (
+                            <HomeIcon name={icon} size={20} color={active ? colors.primary : colors.textMuted} />
                           )}
                         </View>
                         <Text style={[styles.label, active && styles.activeLabel]}>{label}</Text>
@@ -145,10 +145,10 @@ const styles = StyleSheet.create({
   },
   title: { color: colors.primary, fontFamily: typography.fontFamily.bold, fontSize: 22 },
   routes: { flex: 1 },
-  item: { minHeight: 46, borderRadius: 10, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12 },
+  item: { minHeight: 46, borderRadius: 10, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingVertical: 7 },
   itemIcon: { width: 22, alignItems: 'center', justifyContent: 'center' },
   activeItem: { backgroundColor: '#F0E1E2' },
-  label: { color: colors.textDark, fontFamily: typography.fontFamily.semibold, fontSize: 14 },
+  label: { flexShrink: 1, color: colors.textDark, fontFamily: typography.fontFamily.semibold, fontSize: 14 },
   activeLabel: { color: colors.primary },
   footer: { borderTopWidth: 1, borderTopColor: colors.tabActiveBorder, paddingVertical: 8 },
 });

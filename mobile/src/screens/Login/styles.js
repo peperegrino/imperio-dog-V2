@@ -1,11 +1,10 @@
-import textStyles from '../../theme/textStyles';
-import { StyleSheet } from 'react-native';
+import { createResponsiveStyles } from '../../theme/textStyles';
 
 import { colors } from '../../theme/colors';
 import { spacing } from '../../theme/spacing';
 import { typography } from '../../theme/typography';
 
-export const styles = StyleSheet.create({
+export const useStyles = createResponsiveStyles((textStyles) => ({
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,
@@ -89,4 +88,4 @@ export const styles = StyleSheet.create({
     flex: 1,
     minHeight: spacing.xxl,
   },
-});
+}));

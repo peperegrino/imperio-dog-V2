@@ -1,15 +1,14 @@
-import textStyles from '../../theme/textStyles';
+import { createResponsiveStyles } from '../../theme/textStyles';
 import { StyleSheet } from 'react-native';
 
 import { colors } from '../../theme/colors';
-import { typography } from '../../theme/typography';
 
 const wine = '#722F37';
 const brown = '#8A6237';
 const muted = '#655856';
 const border = '#F0EAE7';
 
-export const styles = StyleSheet.create({
+export const useStyles = createResponsiveStyles((textStyles) => ({
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,
@@ -161,6 +160,7 @@ export const styles = StyleSheet.create({
   },
   actionRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     justifyContent: 'space-between',
     alignItems: 'center',
     gap: 8,
@@ -474,6 +474,7 @@ export const styles = StyleSheet.create({
     marginBottom: 18,
   },
   modalTitle: {
+    flexShrink: 1,
     ...textStyles.sectionTitle,
     flex: 1,
     color: '#1D2020'
@@ -525,10 +526,11 @@ export const styles = StyleSheet.create({
   editRates: { gap: 2 },
   editRateRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     gap: 7,
   },
-  rateLabelInput: { flex: 1, minWidth: 0, marginBottom: 9 },
+  rateLabelInput: { flex: 1, minWidth: 100, marginBottom: 9 },
   rateAmountInput: { width: 68, textAlign: 'right', marginBottom: 9 },
   rateUnitInput: { width: 58, textAlign: 'center', marginBottom: 9, paddingHorizontal: 5 },
   removeRateButton: {
@@ -571,4 +573,4 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 9
   },
-});
+}));

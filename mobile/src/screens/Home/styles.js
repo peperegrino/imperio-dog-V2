@@ -1,5 +1,4 @@
-import textStyles from '../../theme/textStyles';
-import { StyleSheet } from 'react-native';
+import { createResponsiveStyles } from '../../theme/textStyles';
 
 import { colors as themeColors } from '../../theme/colors';
 import { typography } from '../../theme/typography';
@@ -13,7 +12,7 @@ const colors = {
   background: '#FAF8F5',
 };
 
-export const styles = StyleSheet.create({
+export const useStyles = createResponsiveStyles((textStyles) => ({
   safeArea: {
     flex: 1,
     alignSelf: 'center',
@@ -90,6 +89,7 @@ export const styles = StyleSheet.create({
     marginBottom: 4,
   },
   greeting: {
+    flexShrink: 1,
     ...textStyles.pageTitle,
     color: colors.textDark
   },
@@ -163,6 +163,7 @@ export const styles = StyleSheet.create({
     gap: 8,
   },
   petName: {
+    flexShrink: 1,
     ...textStyles.cardTitle,
     color: colors.textDark
   },
@@ -188,12 +189,13 @@ export const styles = StyleSheet.create({
   },
   petActions: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     justifyContent: 'center',
     gap: 8,
     marginTop: 14,
   },
   petActionSecondary: {
-    minWidth: 116,
+    minWidth: 106,
     minHeight: 34,
     alignItems: 'center',
     justifyContent: 'center',
@@ -353,12 +355,14 @@ export const styles = StyleSheet.create({
   },
   currentChargeTop: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 8,
   },
   currentChargeLabel: {
     flexDirection: 'row',
+    flexShrink: 1,
     alignItems: 'center',
     gap: 6,
   },
@@ -369,7 +373,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.primary,
   },
   currentChargeTitle: {
-    ...textStyles.cardTitle,
+    ...textStyles.label,
+    flexShrink: 1,
     color: colors.textMuted,
     letterSpacing: 0.2
   },
@@ -381,6 +386,8 @@ export const styles = StyleSheet.create({
   },
   totalRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
     alignItems: 'center',
     justifyContent: 'space-between',
   },
@@ -467,6 +474,8 @@ export const styles = StyleSheet.create({
   },
   chargeCardTop: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: 12,
@@ -492,6 +501,7 @@ export const styles = StyleSheet.create({
   },
   chargeFooter: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 8,
@@ -578,4 +588,4 @@ export const styles = StyleSheet.create({
     ...textStyles.caption,
     color: colors.textGray
   },
-});
+}));

@@ -9,7 +9,7 @@ import ChargeFilters from '../../components/ChargeFilters';
 import { date, money, ResourceState, statusLabel, useResource } from '../../components/ConnectedUI';
 import { colors } from '../../theme/colors';
 import { emptyChargeFilters, filterCharges, paymentStatusMatches } from '../../utils/chargeFilters';
-import { styles } from './styles';
+import { useStyles } from './styles';
 
 const filters = [
   { key: 'ALL', label: 'Todas' },
@@ -29,6 +29,7 @@ const statusTone = {
 };
 
 function StatusBadge({ charge }) {
+  const styles = useStyles();
   const tone = statusTone[charge.status] || 'neutral';
   const pillTone = styles['status_' + tone];
   const textTone = styles['statusText_' + tone];
@@ -40,6 +41,7 @@ function StatusBadge({ charge }) {
 }
 
 export default function CustomerChargesScreen({ navigation }) {
+  const styles = useStyles();
   const desktopLayout = useResponsive().isDesktop;
   const resource = useResource('/admin/charges');
   const [query, setQuery] = useState('');
@@ -122,7 +124,7 @@ export default function CustomerChargesScreen({ navigation }) {
               <View style={styles.cardHeader}>
                 <View style={styles.customerBadge}><Text style={styles.customerInitial}>{charge.customerName?.trim()?.[0]?.toUpperCase() || 'C'}</Text></View>
                 <View style={styles.customerInfo}>
-                  <Text style={styles.customerName} numberOfLines={1}>{charge.customerName || 'Cliente não informado'}</Text>
+                  <Text style={styles.customerName}>{charge.customerName || 'Cliente não informado'}</Text>
                   <Text style={styles.chargeRef}>Cobrança #{charge.id}</Text>
                 </View>
                 <StatusBadge charge={charge} />
@@ -150,9 +152,11 @@ export default function CustomerChargesScreen({ navigation }) {
 }
 
 function Summary({ label, value, tone = 'default' }) {
+  const styles = useStyles();
   return <View style={styles.summaryItem}><Text style={[styles.summaryValue, styles[`summary_${tone}`]]}>{value}</Text><Text style={styles.summaryLabel}>{label}</Text></View>;
 }
 
 function InfoRow({ label, value }) {
-  return <View style={styles.infoRow}><Text style={styles.caption}>{label}</Text><Text style={styles.infoValue} numberOfLines={1}>{value}</Text></View>;
+  const styles = useStyles();
+  return <View style={styles.infoRow}><Text style={styles.caption}>{label}</Text><Text style={styles.infoValue}>{value}</Text></View>;
 }

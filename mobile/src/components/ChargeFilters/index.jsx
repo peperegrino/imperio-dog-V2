@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Action, Field, s } from '../ConnectedUI';
+import { Action, Field, useConnectedStyles } from '../ConnectedUI';
 import { colors } from '../../theme/colors';
 import { validateChargeFilters } from '../../utils/chargeFilters';
 
 export default function ChargeFilters({ value, onApply, onClear, allowCustomer, active }) {
+  const s = useConnectedStyles();
   const [draft, setDraft] = useState(null);
   const [error, setError] = useState('');
   const close = () => setDraft(null);

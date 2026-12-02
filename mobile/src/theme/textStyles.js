@@ -1,4 +1,9 @@
-const textStyles = {
+import { StyleSheet } from 'react-native';
+
+import useResponsive from '../hooks/useResponsive';
+import { typography } from './typography';
+
+const desktopTextStyles = {
   "pageTitle": {
     "fontFamily": "PlusJakartaSans_700Bold",
     "fontSize": 26,
@@ -51,4 +56,32 @@ const textStyles = {
   }
 };
 
-export default textStyles;
+const { regular, medium, semibold, bold } = typography.fontFamily;
+const mobileTextStyles = {
+  pageTitle: { fontFamily: bold, fontSize: 23, lineHeight: 30 },
+  sectionTitle: { fontFamily: semibold, fontSize: 18, lineHeight: 24 },
+  cardTitle: { fontFamily: semibold, fontSize: 16, lineHeight: 22 },
+  body: { fontFamily: regular, fontSize: 14, lineHeight: 20 },
+  button: { fontFamily: semibold, fontSize: 14, lineHeight: 20 },
+  label: { fontFamily: semibold, fontSize: 12, lineHeight: 17 },
+  caption: { fontFamily: regular, fontSize: 12, lineHeight: 17 },
+  amount: { fontFamily: semibold, fontSize: 16, lineHeight: 22 },
+  metric: { fontFamily: semibold, fontSize: 19, lineHeight: 25 },
+  hero: { fontFamily: bold, fontSize: 27, lineHeight: 34 },
+  footer: { fontFamily: medium, fontSize: 12, lineHeight: 17 },
+};
+
+desktopTextStyles.footer = mobileTextStyles.footer;
+
+export function useTextStyles() {
+  return useResponsive().isDesktop ? desktopTextStyles : mobileTextStyles;
+}
+
+export function createResponsiveStyles(createStyles) {
+  const mobile = StyleSheet.create(createStyles(mobileTextStyles, false));
+  const desktop = StyleSheet.create(createStyles(desktopTextStyles, true));
+
+  return function useStyles() {
+    return useResponsive().isDesktop ? desktop : mobile;
+  };
+}

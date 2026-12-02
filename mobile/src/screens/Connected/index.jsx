@@ -5,7 +5,7 @@ import BoletoPreview from "../../components/BoletoPreview";
 import ChargeFilters from "../../components/ChargeFilters";
 import ServiceItemCard from "../../components/ServiceItemCard";
 import { useAuth } from "../../contexts/AuthContext";
-import { styles as chargeStyles } from "../Charges/managementStyles";
+import { useStyles as useChargeStyles } from "../Charges/managementStyles";
 import { api } from "../../services/api";
 import { emptyChargeFilters, filterCharges } from "../../utils/chargeFilters";
 import {
@@ -20,7 +20,7 @@ import {
   money,
   date,
   statusLabel,
-  s,
+  useConnectedStyles,
 } from "../../components/ConnectedUI";
 
 const customerFields = [
@@ -121,6 +121,7 @@ export function CustomerForm({ navigation, signup = false }) {
 }
 
 export function Pets({ navigation }) {
+  const s = useConnectedStyles();
   const { session } = useAuth();
   const admin = session?.role === "ADMIN";
   const resource = useResource(admin ? "/admin/pets" : "/account/pets");
@@ -208,6 +209,7 @@ export function NewPet({ navigation }) {
   );
 }
 export function Services({ navigation }) {
+  const s = useConnectedStyles();
   const resource = useResource("/admin/services"),
     [values, setValues] = useState({}),
     [editing, setEditing] = useState(null);
@@ -286,7 +288,6 @@ export function Services({ navigation }) {
     </Page>
   );
 }
-const chargePresentation = { ...chargeStyles, content: [chargeStyles.content, { paddingTop: 20 }] };
 
 const today = () => {
   const d = new Date();
@@ -295,6 +296,9 @@ const today = () => {
 const ATTEMPT = "@imperio-dog/charge-attempt";
 const MAX_SERVICE_QUANTITY = 100;
 export function Management({ navigation }) {
+  const s = useConnectedStyles();
+  const chargeStyles = useChargeStyles();
+  const chargePresentation = { screen: chargeStyles.screen, content: [chargeStyles.content, { paddingTop: 20 }] };
   const account = useResource("/account/me");
   const attemptKey = `${ATTEMPT}:${account.data?.id}`;
   const customers = useResource("/admin/customers"),
@@ -608,6 +612,7 @@ export function Management({ navigation }) {
 }
 
 export function ChargeList({ navigation, history = false }) {
+  const s = useConnectedStyles();
   const { session } = useAuth();
   const admin = session?.role === "ADMIN";
   const resource = useResource(
@@ -683,6 +688,7 @@ export function ChargeList({ navigation, history = false }) {
   );
 }
 export function Dashboard({ navigation }) {
+  const s = useConnectedStyles();
   const { session, signOut } = useAuth();
   const admin = session?.role === "ADMIN";
   const charges = useResource(admin ? "/admin/charges" : "/charges/my-charges"),
@@ -734,6 +740,7 @@ export function Dashboard({ navigation }) {
   );
 }
 export function Profile({ navigation }) {
+  const s = useConnectedStyles();
   const resource = useResource("/account/me");
   const [values, setValues] = useState(null);
   const submit = useSubmit();

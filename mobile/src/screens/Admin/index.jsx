@@ -11,7 +11,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { api } from '../../services/api';
 import { showAlert } from '../../utils/alert';
 import HomeIcon from '../Home/icons';
-import { styles } from './styles';
+import { useStyles } from './styles';
 
 function formatCurrency(value) {
   return Number(value || 0).toLocaleString('pt-BR', {
@@ -113,6 +113,7 @@ function calculateSummary(charges, nowMs = 0) {
 }
 
 function SectionHeading({ title, action, onAction }) {
+  const styles = useStyles();
   return (
     <View style={styles.sectionHeading}>
       <Text style={styles.sectionTitle}>{title}</Text>
@@ -129,8 +130,9 @@ function SectionHeading({ title, action, onAction }) {
 }
 
 function ChargeSummaryCard({ item, wide }) {
+  const styles = useStyles();
   return (
-    <View style={[styles.summaryCard, wide && { width: '24%', minHeight: 132, height: 'auto' }]}>
+    <View style={[styles.summaryCard, wide && { width: '24%', minHeight: 132 }]}>
       <View style={styles.summaryTopRow}>
         <Text style={styles.summaryLabel}>{item.label}</Text>
         <HomeIcon name={item.icon} />
@@ -142,6 +144,7 @@ function ChargeSummaryCard({ item, wide }) {
 }
 
 function StatusBadge({ label, tone }) {
+  const styles = useStyles();
   return (
     <View style={[styles.statusBadge, styles[`statusBadge_${tone}`]]}>
       <Text style={[styles.statusText, styles[`statusText_${tone}`]]}>{label}</Text>
@@ -149,31 +152,33 @@ function StatusBadge({ label, tone }) {
   );
 }
 
-function RecentCharge({ charge }) {
+function RecentCharge({ charge, isDesktop }) {
+  const styles = useStyles();
   const status = normalizeStatus(charge?.status);
   const customerName = getCustomerName(charge);
   const serviceName = getServiceName(charge);
   const dueDate = formatDate(getDueDate(charge));
 
   return (
-    <View style={styles.recentCharge}>
+    <View style={[styles.recentCharge, !isDesktop && styles.recentChargeCompact]}>
       <View style={styles.recentChargeMain}>
         <HomeIcon name={charge?.avatar || 'profile'} />
         <View style={styles.recentChargeText}>
-          <Text numberOfLines={1} style={styles.customerName}>{customerName}</Text>
-          <Text numberOfLines={1} style={styles.serviceName}>{serviceName}</Text>
+          <Text style={styles.customerName}>{customerName}</Text>
+          <Text style={styles.serviceName}>{serviceName}</Text>
           <Text style={styles.chargeDate}>{dueDate}</Text>
         </View>
-        <View style={styles.recentChargeAmount}>
-          <Text style={styles.amountText}>{formatCurrency(charge?.amount)}</Text>
-          <StatusBadge label={status.label} tone={status.tone} />
-        </View>
+      </View>
+      <View style={styles.recentChargeAmount}>
+        <Text style={styles.amountText}>{formatCurrency(charge?.amount)}</Text>
+        <StatusBadge label={status.label} tone={status.tone} />
       </View>
     </View>
   );
 }
 
 function BottomTab({ label, icon, active, disabled, onPress }) {
+  const styles = useStyles();
   return (
     <Pressable
       accessibilityRole="button"
@@ -190,6 +195,7 @@ function BottomTab({ label, icon, active, disabled, onPress }) {
 }
 
 export default function AdminScreen({ navigation }) {
+  const styles = useStyles();
   const { signOut } = useAuth();
   const { width, isDesktop, isTablet } = useResponsive();
   const expanded = isDesktop || isTablet;
@@ -312,7 +318,7 @@ export default function AdminScreen({ navigation }) {
             </View>
           ) : (
             <>
-              <View style={[styles.financialCard, isDesktop && { height: 150, marginTop: 24 }]}>
+              <View style={[styles.financialCard, isDesktop && { minHeight: 150, marginTop: 24 }]}>
                 <View style={styles.financialTopRow}>
                   <Text style={styles.financialLabel}>RESUMO FINANCEIRO</Text>
                   <HomeIcon name="financeWallet" />
@@ -381,7 +387,7 @@ export default function AdminScreen({ navigation }) {
                 {recentCharges.length ? (
                   <View style={styles.recentList}>
                     {recentCharges.map((charge) => (
-                      <RecentCharge key={charge.id || charge.customerName || charge.serviceName} charge={charge} />
+                      <RecentCharge key={charge.id || charge.customerName || charge.serviceName} charge={charge} isDesktop={isDesktop} />
                     ))}
                   </View>
                 ) : (

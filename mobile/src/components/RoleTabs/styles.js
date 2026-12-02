@@ -6,7 +6,8 @@ import { typography } from '../../theme/typography';
 
 export const styles = StyleSheet.create({
   container: {
-    height: 57,
+    minHeight: 57,
+    gap: 4,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -19,14 +20,14 @@ export const styles = StyleSheet.create({
     borderRadius: radius.md,
   },
   tab: {
-    width: 168,
-    height: 48,
+    flex: 1,
+    minWidth: 0,
+    minHeight: 48,
+    paddingHorizontal: 5,
+    paddingVertical: 4,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-  },
-  teamTab: {
-    width: 165,
   },
   activeTab: {
     backgroundColor: colors.surface,
@@ -39,12 +40,13 @@ export const styles = StyleSheet.create({
     borderRadius: 16,
   },
   label: {
-    fontSize: 14,
+    fontSize: 13,
+    lineHeight: 18,
     textAlign: 'center',
   },
   activeLabel: {
     color: colors.primary,
-    fontFamily: typography.fontFamily.bold,
+    fontFamily: typography.fontFamily.semibold,
   },
   inactiveLabel: {
     color: colors.brown,

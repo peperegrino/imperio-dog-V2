@@ -11,9 +11,8 @@ import InvoiceCard from '../../components/InvoiceCard';
 import { colors } from '../../theme/colors';
 import { bellXml } from '../Home/svgIcons';
 import ManagementChargesScreen from './ManagementScreen';
-import { styles } from './styles';
+import { useStyles } from './styles';
 
-const backIconXml = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6M9 12h12" fill="none" stroke="#722F37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const receiptIconXml = '<svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 24 24"><path d="M7 3.5h10a2 2 0 0 1 2 2v15l-2.5-1.6L14 20.5l-2-1.6-2 1.6-2.5-1.6L5 20.5v-15a2 2 0 0 1 2-2Z" fill="none" stroke="#722F37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4" fill="none" stroke="#B58C63" stroke-width="1.5" stroke-linecap="round"/></svg>';
 const filters = [
   { label: 'Todas', value: 'todas' },
@@ -33,6 +32,7 @@ const chargeStatuses = {
 };
 
 function Header({ navigation, homeRoute }) {
+  const styles = useStyles();
   const goBack = () => {
     if (navigation.canGoBack()) {
       navigation.goBack();
@@ -53,6 +53,7 @@ function Header({ navigation, homeRoute }) {
 }
 
 function EmptyChargesState({ onBackToHome }) {
+  const styles = useStyles();
   return (
     <View style={styles.emptyState}>
       <View style={styles.illustration}>
@@ -75,6 +76,7 @@ function EmptyChargesState({ onBackToHome }) {
 }
 
 function TutorChargesScreen({ navigation, route }) {
+  const styles = useStyles();
   const homeRoute = route.params?.homeRoute || 'Home';
   const resource = useResource('/charges/my-charges');
   const invoices = (Array.isArray(resource.data) ? resource.data : []).map((charge) => ({

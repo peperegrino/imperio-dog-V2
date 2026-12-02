@@ -32,7 +32,7 @@ import {
   serviceXml,
   swapXml,
 } from './managementIcons';
-import { styles } from './managementStyles';
+import { useStyles } from './managementStyles';
 
 const quickDeadlines = [3, 7, 15];
 
@@ -88,6 +88,7 @@ function dateAfterDays(days) {
 }
 
 function SectionTitle({ icon, title, trailing }) {
+  const styles = useStyles();
   return (
     <View style={styles.sectionTitleRow}>
       <View style={styles.sectionTitleMain}>
@@ -100,6 +101,7 @@ function SectionTitle({ icon, title, trailing }) {
 }
 
 function ManagementHeader({ navigation }) {
+  const styles = useStyles();
   return (
     <BlurView intensity={18} tint="light" style={styles.headerBlur}>
       <ScreenHeader
@@ -116,6 +118,7 @@ function ManagementHeader({ navigation }) {
 }
 
 function CustomerCard({ onChangeTutor, onChangePet }) {
+  const styles = useStyles();
   return (
     <View style={styles.customerCard}>
       <View style={styles.customerRow}>
@@ -171,6 +174,7 @@ function CustomerCard({ onChangeTutor, onChangePet }) {
 }
 
 function DueDateCard({ dueDate, quickDeadline, onQuickDeadline, onOpenDate }) {
+  const styles = useStyles();
   return (
     <View style={styles.whiteCard}>
       <View style={styles.dueDateHeading}>
@@ -239,6 +243,7 @@ function DueDateCard({ dueDate, quickDeadline, onQuickDeadline, onOpenDate }) {
 }
 
 function SummaryCard({ services, dueDate, totalCents }) {
+  const styles = useStyles();
   return (
     <View style={styles.whiteCard}>
       <SectionTitle
@@ -289,6 +294,7 @@ function SummaryCard({ services, dueDate, totalCents }) {
 }
 
 export default function ManagementChargesScreen({ navigation }) {
+  const styles = useStyles();
   const [services, setServices] = useState(initialServices);
   const [dueDate, setDueDate] = useState(initialDueDate);
   const [quickDeadline, setQuickDeadline] = useState(3);

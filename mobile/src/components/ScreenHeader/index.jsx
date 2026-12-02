@@ -1,7 +1,8 @@
 import { View, Text, Pressable, StyleSheet } from 'react-native';
+import useResponsive from '../../hooks/useResponsive';
 import { SvgXml } from 'react-native-svg';
 
-const profileIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2z"/></svg>';
+const profileIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2z"/></svg>';
 
 const backIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#722F37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7M5 12h14"/></svg>';
 
@@ -10,6 +11,7 @@ export function HeaderProfileButton({ onPress }) {
     <Pressable
       accessibilityRole="button"
       accessibilityLabel="Abrir perfil"
+      hitSlop={4}
       onPress={onPress}
       style={styles.profile}
     >
@@ -25,20 +27,22 @@ export default function ScreenHeader({
   leading,
   actions,
 }) {
+  const { isDesktop } = useResponsive();
   return (
-    <View style={styles.header}>
+    <View style={[styles.header, !isDesktop && styles.compactHeader]}>
       {leading}
       {onBack && (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Voltar"
+          hitSlop={4}
           onPress={onBack}
           style={styles.back}
         >
-          <SvgXml xml={backIcon} width={22} height={22} />
+          <SvgXml xml={backIcon} width={20} height={20} />
         </Pressable>
       )}
-      <Text numberOfLines={1} style={styles.title}>
+      <Text accessibilityRole="header" style={styles.title}>
         {title}
       </Text>
       <View style={styles.actions}>
@@ -53,7 +57,8 @@ export default function ScreenHeader({
 
 const styles = StyleSheet.create({
   header: {
-    height: 64,
+    minHeight: 64,
+    paddingVertical: 8,
     width: '100%',
     paddingHorizontal: 24,
     flexDirection: 'row',
@@ -63,6 +68,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#E8DED5',
   },
+  compactHeader: { minHeight: 56, paddingHorizontal: 12, gap: 8 },
   title: {
     flex: 1,
     minWidth: 0,
