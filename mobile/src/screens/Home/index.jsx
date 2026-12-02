@@ -14,6 +14,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { SvgXml } from 'react-native-svg';
 
 import AppNavigation from '../../components/AppNavigation';
+import ProfilePhoto from '../../components/ProfilePhoto';
 import SideMenu from '../../components/SideMenu';
 import { useAuth } from '../../contexts/AuthContext';
 import { api } from '../../services/api';
@@ -26,6 +27,9 @@ import {
   receiptXml,
   viewBoletoXml,
 } from './svgIcons';
+
+
+const pawXml = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#B58B63"><ellipse cx="4" cy="9" rx="2.3" ry="3.2"/><ellipse cx="9" cy="5" rx="2.3" ry="3.2"/><ellipse cx="15" cy="5" rx="2.3" ry="3.2"/><ellipse cx="20" cy="9" rx="2.3" ry="3.2"/><path d="M5 18c0-3 4-7 7-7s7 4 7 7c0 5-5 2-7 2s-7 3-7-2Z"/></svg>';
 
 const filters = [
   { key: 'all', label: 'Todas' },
@@ -252,30 +256,57 @@ export default function HomeScreen({ navigation }) {
         ) : (
           <>
             <View style={styles.intro}>
-              <View style={styles.introHeading}>
-                <Text style={styles.greeting}>Olá, {profile?.name || 'Tutor'}</Text>
-              </View>
-              <Text style={styles.introDescription}>
-                {pets.length
-                  ? `Você possui ${pets.length} pet${pets.length > 1 ? 's' : ''} cadastrado${pets.length > 1 ? 's' : ''}.`
-                  : 'Ainda não há pets cadastrados para este tutor.'}
-              </Text>
-            </View>
+    <Text style={styles.vipText}>IMPÉRIO DOG RESORT VIP</Text>
+    <View style={styles.introHeading}>
+      <View style={styles.heroContent}>
+        <Text style={styles.greeting}>
+          Olá, {profile?.name?.trim().split(/\s+/)[0] || 'Tutor'}!
+        </Text>
+        <Text style={styles.introDescription}>
+          Acompanhe seus pets e gerencie suas cobranças em um só lugar.
+        </Text>
+      </View>
+      <View style={styles.heroIcon}>
+        <Icon xml={pawXml} size={36} />
+      </View>
+    </View>
+    <View style={styles.heroCount}>
+      <Icon xml={pawXml} size={16} />
+      <Text style={styles.heroCountText}>
+        {pets.length} {pets.length === 1 ? 'pet cadastrado' : 'pets cadastrados'}
+      </Text>
+    </View>
+  </View>
 
             <View style={styles.sectionHeading}>
               <Text style={styles.sectionTitle}>Meus pets</Text>
-              <View style={styles.inProgressLabel}>
-                <View style={styles.brownDot} />
-                <Text style={styles.inProgressText}>{pets.length} pet{pets.length === 1 ? '' : 's'}</Text>
-              </View>
+              
+<Pressable
+  accessibilityRole="button"
+  onPress={() => navigation.navigate('Pets', { homeRoute: 'Home' })}
+>
+  <Text style={styles.sectionLink}>Ver todos →</Text>
+</Pressable>
             </View>
 
             {pets.length ? pets.map((pet) => (
               <View key={pet.id} style={styles.petCard}>
-                <View style={styles.petAvatar}>
-                  <Text style={styles.petInitial}>{pet.name?.trim()?.[0]?.toUpperCase() || 'P'}</Text>
-                </View>
-                <View style={styles.petDetails}>
+                <View style={styles.petPhoto}>
+    <ProfilePhoto
+      path={`/account/pets/${pet.id}/photo`}
+      label={`Foto de ${pet.name}`}
+      size={56}
+      compact
+      readOnly
+      fallback={
+        <View style={styles.petAvatar}>
+          <Icon xml={pawXml} size={28} />
+        </View>
+      }
+    />
+  </View>
+
+            <View style={styles.petDetails}>
                   <Text style={styles.petName}>{pet.name || 'Pet sem nome'}</Text>
                   <Text style={styles.petDescription}>
                     {[pet.species, pet.breed].filter(Boolean).join(' · ') || 'Espécie não informada'}
@@ -289,7 +320,17 @@ export default function HomeScreen({ navigation }) {
                     <View style={styles.petDates}>
                       <Icon xml={calendarXml} size={11} />
                       <Text style={styles.petDatesText}>Nascimento: {formatDate(pet.birthDate)}</Text>
-                    </View>
+                    
+    <Text style={{
+      fontFamily: 'PlusJakartaSans_500Medium',
+      fontSize: 12,
+      lineHeight: 18,
+      color: '#722F37',
+      marginTop: 4,
+    }}>
+      Meu companheiro
+    </Text>
+  </View>
                   ) : null}
                 </View>
                 <View style={styles.petActions}>
@@ -316,7 +357,34 @@ export default function HomeScreen({ navigation }) {
               </View>
             )}
 
-            <View style={styles.sectionHeading}>
+            
+<View style={styles.sectionHeading}>
+  <Text style={styles.sectionTitle}>Acesso rápido</Text>
+</View>
+
+<View style={styles.quickActions}>
+  {[
+    { label: 'Meus pets', icon: pawXml, route: 'Pets' },
+    { label: 'Faturas', icon: receiptXml, route: 'Charges' },
+    { label: 'Histórico', icon: historyXml, route: 'History' },
+  ].map(item => (
+    <Pressable
+      key={item.route}
+      accessibilityRole="button"
+      onPress={() => navigation.navigate(item.route, { homeRoute: 'Home' })}
+      style={styles.quickCard}
+    >
+      <View style={styles.quickIcon}>
+        <Icon xml={item.icon} size={22} />
+      </View>
+      <Text style={styles.quickLabel}>{item.label}</Text>
+    </Pressable>
+  ))}
+</View>
+
+{billedServices.length > 0 && (
+  <View style={styles.servicesSection}>
+    <View style={styles.sectionHeading}>
               <Text style={styles.sectionTitle}>Serviços nas cobranças</Text>
               <Text style={styles.inProgressText}>{billedServices.length} serviços</Text>
             </View>
@@ -342,8 +410,10 @@ export default function HomeScreen({ navigation }) {
                 <Text style={styles.emptyStateText}>Não há serviços descritos nas cobranças carregadas.</Text>
               </View>
             )}
+  </View>
+)}
 
-            {currentCharge ? (
+{currentCharge ? (
               <View style={styles.currentChargeCard}>
                 <View style={styles.currentChargeTop}>
                   <View style={styles.currentChargeLabel}>
@@ -372,14 +442,10 @@ export default function HomeScreen({ navigation }) {
                   <Text style={styles.boletoText}>Ver cobranças</Text>
                 </Pressable>
               </View>
-            ) : (
-              <View style={styles.emptyStateCard}>
-                <Text style={styles.emptyStateText}>Nenhuma cobrança disponível no momento.</Text>
-              </View>
-            )}
+            ) : null}
 
-            <View style={styles.historyHeading}>
-              <Text style={styles.sectionTitle}>Histórico & Cobranças</Text>
+<View style={styles.historyHeading}>
+              <Text style={styles.sectionTitle}>Minhas cobranças</Text>
             </View>
             <ScrollView
               horizontal
@@ -419,7 +485,17 @@ export default function HomeScreen({ navigation }) {
               ))
             ) : (
               <View style={styles.emptyStateCard}>
-                <Text style={styles.emptyStateText}>Nenhuma cobrança para este filtro.</Text>
+                <View style={styles.financeEmpty}>
+    <Icon xml={receiptXml} size={28} />
+    <Text style={styles.financeEmptyTitle}>
+      {charges.length ? 'Nenhum resultado' : 'Suas cobranças em um só lugar'}
+    </Text>
+    <Text style={styles.financeEmptyText}>
+      {charges.length
+        ? 'Nenhuma cobrança para este filtro.'
+        : 'Consulte aqui seus pagamentos e vencimentos.'}
+    </Text>
+  </View>
               </View>
             )}
 

@@ -12,12 +12,12 @@ const colors = {
   background: '#FAF8F5',
 };
 
-export const useStyles = createResponsiveStyles((textStyles) => ({
+export const useStyles = createResponsiveStyles((textStyles, desktop) => ({
   safeArea: {
     flex: 1,
     alignSelf: 'center',
     backgroundColor: colors.background,
-    maxWidth: 390,
+    maxWidth: desktop ? 1440 : 600,
     width: '100%',
   },
   header: {
@@ -80,18 +80,20 @@ export const useStyles = createResponsiveStyles((textStyles) => ({
     paddingBottom: 96,
   },
   intro: {
-    marginBottom: 16,
+    backgroundColor: '#722F37',
+    borderRadius: 22,
+    padding: 20,
+    marginBottom: 26,
   },
   introHeading: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: 4,
+    gap: 12,
+    marginTop: 12,
   },
   greeting: {
-    flexShrink: 1,
     ...textStyles.pageTitle,
-    color: colors.textDark
+    color: '#FFFFFF',
   },
   vipPill: {
     flexDirection: 'row',
@@ -106,30 +108,29 @@ export const useStyles = createResponsiveStyles((textStyles) => ({
   },
   vipText: {
     ...textStyles.label,
-    color: colors.brown
+    color: '#E8C9A3',
+    letterSpacing: 1,
   },
   introDescription: {
     ...textStyles.body,
-    maxWidth: 310,
-    color: colors.textGray
+    color: '#F5E5E5',
+    marginTop: 8,
+    maxWidth: 440,
   },
   petCard: {
-    padding: 14,
-    marginBottom: 22,
-    borderRadius: 18,
-    backgroundColor: colors.white,
+    padding: 16,
+    marginBottom: 18,
+    borderRadius: 20,
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#F0ECE7',
+    borderColor: '#EAE2DA',
   },
   petAvatar: {
-    width: 50,
-    height: 50,
-    position: 'absolute',
-    top: 14,
-    left: 14,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 25,
     backgroundColor: '#F4E8D8',
   },
   petEmoji: {
@@ -152,8 +153,8 @@ export const useStyles = createResponsiveStyles((textStyles) => ({
     borderColor: colors.white,
   },
   petDetails: {
-    minHeight: 52,
-    marginLeft: 62,
+    minHeight: 58,
+    marginLeft: 72,
     justifyContent: 'center',
   },
   petHeading: {
@@ -190,33 +191,36 @@ export const useStyles = createResponsiveStyles((textStyles) => ({
   petActions: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'center',
-    gap: 8,
-    marginTop: 14,
+    gap: 10,
+    marginTop: 16,
+    paddingTop: 14,
+    borderTopWidth: 1,
+    borderTopColor: '#F0ECE7',
   },
   petActionSecondary: {
+    flex: 1,
     minWidth: 106,
-    minHeight: 34,
+    minHeight: 44,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 14,
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: colors.primary,
+    paddingHorizontal: 12,
+    borderRadius: 12,
+    backgroundColor: '#722F37',
   },
   petActionSecondaryText: {
     ...textStyles.button,
-    color: colors.primary
+    color: '#FFFFFF',
   },
   petActionSoft: {
+    flex: 1,
     minWidth: 104,
-    minHeight: 34,
+    minHeight: 44,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
     paddingHorizontal: 12,
-    borderRadius: 18,
+    borderRadius: 12,
     backgroundColor: '#FBF6EF',
     borderWidth: 1,
     borderColor: '#EFE4D5',
@@ -392,9 +396,9 @@ export const useStyles = createResponsiveStyles((textStyles) => ({
     justifyContent: 'space-between',
   },
   amountCaption: {
-    ...textStyles.amount,
-    marginBottom: 2,
-    color: '#A3A3A3'
+    ...textStyles.caption,
+    color: '#6E5B58',
+    marginBottom: 3,
   },
   currentAmount: {
     ...textStyles.amount,
@@ -537,6 +541,92 @@ export const useStyles = createResponsiveStyles((textStyles) => ({
   downloadMark: {
     ...textStyles.cardTitle,
     color: '#737373'
+  },
+
+  heroContent: {
+    flex: 1,
+    minWidth: 0,
+  },
+  heroIcon: {
+    width: 58,
+    height: 58,
+    borderRadius: 29,
+    backgroundColor: '#85434B',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  heroCount: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 20,
+    backgroundColor: '#85434B',
+    marginTop: 18,
+  },
+  heroCountText: {
+    ...textStyles.label,
+    color: '#FFFFFF',
+  },
+  petPhoto: {
+    position: 'absolute',
+    top: 16,
+    left: 16,
+  },
+  sectionLink: {
+    ...textStyles.label,
+    color: '#722F37',
+  },
+  quickActions: {
+    flexDirection: 'row',
+    gap: 8,
+    marginBottom: 26,
+  },
+  quickCard: {
+    flex: 1,
+    minWidth: 0,
+    paddingVertical: 16,
+    paddingHorizontal: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 16,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#EAE2DA',
+    gap: 10,
+  },
+  quickIcon: {
+    width: 42,
+    height: 42,
+    borderRadius: 14,
+    backgroundColor: '#F4E8D8',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  quickLabel: {
+    ...textStyles.label,
+    color: '#332522',
+    textAlign: 'center',
+  },
+  servicesSection: {
+    marginBottom: 16,
+  },
+  financeEmpty: {
+    alignItems: 'center',
+    gap: 8,
+    paddingVertical: 12,
+  },
+  financeEmptyTitle: {
+    ...textStyles.cardTitle,
+    color: '#332522',
+    textAlign: 'center',
+  },
+  financeEmptyText: {
+    ...textStyles.caption,
+    color: '#6E5B58',
+    textAlign: 'center',
   },
   footerSpacer: {
     height: 12,
