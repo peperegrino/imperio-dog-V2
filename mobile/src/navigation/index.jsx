@@ -1,5 +1,7 @@
 import ReviewScreen from '../screens/Review';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import OnboardingScreen from '../screens/Onboarding';
 import DesktopSidebar from '../components/DesktopSidebar';
 import useResponsive from '../hooks/useResponsive';
 import { showAlert } from '../utils/alert';
@@ -62,6 +64,29 @@ export default function Navigation() {
   const { session, sessionExpired, isLoading, initializationError, signOut } = useAuth();
   const { isDesktop, isTablet } = useResponsive();
   const [activeRoute, setActiveRoute] = useState(null);
+  const [onboardingDone, setOnboardingDone] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+
+    AsyncStorage.getItem('@imperio-dog/onboarding-v1')
+      .then(value => {
+        if (active) setOnboardingDone(value === 'true');
+      })
+      .catch(() => {
+        if (active) setOnboardingDone(true);
+      });
+
+    return () => { active = false; };
+  }, []);
+
+  async function finishOnboarding() {
+    try {
+      await AsyncStorage.setItem('@imperio-dog/onboarding-v1', 'true');
+    } finally {
+      setOnboardingDone(true);
+    }
+  }
   const desktop = Boolean(session && !sessionExpired && isDesktop);
 
   function updateRoute() {
@@ -76,7 +101,7 @@ export default function Navigation() {
     }
   }
 
-  if (isLoading) {
+  if (isLoading || onboardingDone === null) {
     return <FontLoading />;
   }
 
@@ -88,6 +113,10 @@ export default function Navigation() {
         </Text>
       </View>
     );
+  }
+
+  if (!session && !sessionExpired && !onboardingDone) {
+    return <OnboardingScreen onFinish={finishOnboarding} />;
   }
 
   function handleNavigationReady() {
@@ -147,7 +176,14 @@ export default function Navigation() {
               <Stack.Screen name="SessionExpired" component={SessionExpiredScreen} />
             ) : !session ? (
               <>
-                <Stack.Screen name="Login" component={LoginScreen} />
+                <Stack.Screen name="Login">
+                  {props => (
+                    <LoginScreen
+                      {...props}
+                      onOpenOnboarding={() => setOnboardingDone(false)}
+                    />
+                  )}
+                </Stack.Screen>
                 <Stack.Screen name="Signup" component={SignupScreen} />
               </>
             ) : (

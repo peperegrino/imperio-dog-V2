@@ -25,6 +25,25 @@ export const useStyles = createResponsiveStyles((textStyles) => ({
     alignItems: 'center',
     paddingHorizontal: 20,
   },
+  onboardingHeader: {
+    width: '100%',
+    alignItems: 'flex-start',
+    paddingTop: 10,
+    paddingBottom: 4,
+  },
+  onboardingBack: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    minHeight: 44,
+    paddingHorizontal: 10,
+    borderRadius: 12,
+  },
+  onboardingBackText: {
+    ...textStyles.label,
+    color: colors.primary,
+    fontFamily: typography.fontFamily.semibold,
+  },
   formCard: {
     width: '100%',
     marginTop: spacing.formOverlap,

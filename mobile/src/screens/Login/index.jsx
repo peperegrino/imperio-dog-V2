@@ -10,6 +10,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import Button from '../../components/Button';
+import Svg, { Path } from 'react-native-svg';
 import Checkbox from '../../components/Checkbox';
 import Input from '../../components/Input';
 import LogoHeader from '../../components/LogoHeader';
@@ -20,7 +21,7 @@ import { ApiError } from '../../services/api';
 import { showAlert } from '../../utils/alert';
 import { useStyles } from './styles';
 
-export default function LoginScreen({ navigation, route }) {
+export default function LoginScreen({ navigation, route, onOpenOnboarding }) {
   const styles = useStyles();
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
@@ -67,7 +68,7 @@ export default function LoginScreen({ navigation, route }) {
   }
 
   return (
-    <SafeAreaView edges={['left', 'right', 'bottom']} style={styles.safeArea}>
+    <SafeAreaView edges={['top', 'left', 'right', 'bottom']} style={styles.safeArea}>
       <View pointerEvents="none" style={styles.headerOverlay} />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -78,6 +79,28 @@ export default function LoginScreen({ navigation, route }) {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
+          <View style={styles.onboardingHeader}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Voltar para a apresentacao"
+              disabled={isSubmitting}
+              onPress={onOpenOnboarding}
+              style={styles.onboardingBack}
+            >
+              <Svg width={21} height={21} viewBox="0 0 24 24">
+                <Path
+                  d="M19 12H5M12 19L5 12L12 5"
+                  stroke="#722F37"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  fill="none"
+                />
+              </Svg>
+              <Text style={styles.onboardingBackText}>Voltar</Text>
+            </Pressable>
+          </View>
+
           <LogoHeader />
 
           <View style={styles.formCard}>
