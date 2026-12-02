@@ -1,3 +1,4 @@
+import ReviewScreen from '../screens/Review';
 import { useState } from 'react';
 import DesktopSidebar from '../components/DesktopSidebar';
 import useResponsive from '../hooks/useResponsive';
@@ -173,6 +174,9 @@ export default function Navigation() {
                 <Stack.Screen name="History" component={HistoryScreen} />
                 <Stack.Screen name="Profile" component={ProfileScreen} />
                 <Stack.Screen name="Pagamento" component={Payment} />
+                {session.role !== "ADMIN" && (
+                  <Stack.Screen name="Review" component={ReviewScreen} />
+                )}
               </>
             )}
           </Stack.Navigator>

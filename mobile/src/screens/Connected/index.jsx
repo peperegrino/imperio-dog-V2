@@ -673,6 +673,27 @@ export function ChargeList({ navigation, history = false }) {
                 navigation.navigate("Pagamento", { chargeId: c.id })
               }
             />
+            {!admin && c.status !== "CANCELED" && (
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => navigation.navigate("Review", { charge: c })}
+                style={{
+                  borderWidth: 1,
+                  borderColor: '#B58B63',
+                  backgroundColor: '#FAF8F5',
+                  borderRadius: 12,
+                  padding: 14,
+                  alignItems: 'center',
+                  marginTop: 4,
+                }}
+              >
+                <Text style={{
+                  color: '#722F37',
+                  fontSize: 14,
+                  fontFamily: 'PlusJakartaSans_600SemiBold',
+                }}>{'\u2605 Avaliar servi\u00e7o'}</Text>
+              </Pressable>
+            )}
           </Card>
         ))}
       {!resource.loading && !resource.error && !visibleCharges.length && (

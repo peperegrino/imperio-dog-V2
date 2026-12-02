@@ -85,7 +85,7 @@ function filterCharges(charges, filter) {
   return charges.filter((charge) => getChargeStatus(charge.status).filter === filter);
 }
 
-function ChargeCard({ charge, onOpenCharges }) {
+function ChargeCard({ charge, onOpenCharges, onReview }) {
   const styles = useStyles();
   const status = getChargeStatus(charge.status);
   const dueDate = formatDate(charge.dueDate);
@@ -115,6 +115,30 @@ function ChargeCard({ charge, onOpenCharges }) {
           <Text style={styles.chargeActionText}>Ver cobrança</Text>
         </Pressable>
       </View>
+      {charge.status !== 'CANCELED' && (
+        <Pressable
+          accessibilityRole="button"
+          onPress={onReview}
+          style={{
+            marginTop: 14,
+            padding: 12,
+            borderRadius: 10,
+            borderWidth: 1,
+            borderColor: '#B58B63',
+            alignItems: 'center',
+            backgroundColor: '#FAF8F5',
+          }}
+        >
+          <Text style={{
+            color: '#722F37',
+            fontFamily: 'PlusJakartaSans_600SemiBold',
+            fontSize: 13,
+          }}>
+            {'\u2605 Avaliar servi\u00e7o'}
+          </Text>
+        </Pressable>
+      )}
+
     </View>
   );
 }
@@ -481,6 +505,7 @@ export default function HomeScreen({ navigation }) {
                   charge={charge}
                   key={charge.id}
                   onOpenCharges={openCharges}
+                  onReview={() => navigation.navigate('Review', { charge })}
                 />
               ))
             ) : (
@@ -499,7 +524,56 @@ export default function HomeScreen({ navigation }) {
               </View>
             )}
 
-            <View style={styles.footerSpacer} />
+            
+<View testID="reviewHomeCard" style={{
+  backgroundColor: '#FFFFFF',
+  borderRadius: 18,
+  borderWidth: 1,
+  borderColor: '#E4DAD2',
+  padding: 20,
+  marginTop: 24,
+  marginBottom: 20,
+  gap: 12,
+}}>
+  <Text style={{
+    color: '#B58B63',
+    fontSize: 25,
+    textAlign: 'center',
+  }}>{'\u2605 \u2605 \u2605 \u2605 \u2605'}</Text>
+
+  <Text style={{
+    color: '#722F37',
+    fontFamily: 'PlusJakartaSans_700Bold',
+    fontSize: 19,
+    textAlign: 'center',
+  }}>{'Sua opini\u00e3o importa!'}</Text>
+
+  <Text style={{
+    color: '#80736C',
+    fontFamily: 'PlusJakartaSans_400Regular',
+    fontSize: 14,
+    lineHeight: 22,
+    textAlign: 'center',
+  }}>{'Conte como foi a experi\u00eancia do seu pet no Imp\u00e9rio Dog Resort.'}</Text>
+
+  <Pressable
+    accessibilityRole="button"
+    onPress={() => navigation.navigate('Review')}
+    style={{
+      backgroundColor: '#722F37',
+      borderRadius: 12,
+      padding: 14,
+      alignItems: 'center',
+    }}
+  >
+    <Text style={{
+      color: '#FFFFFF',
+      fontFamily: 'PlusJakartaSans_600SemiBold',
+      fontSize: 14,
+    }}>{'Avaliar servi\u00e7o'}</Text>
+  </Pressable>
+</View>
+<View style={styles.footerSpacer} />
           </>
         )}
       </ScrollView>
